@@ -116,6 +116,9 @@ textarea{min-height:130px;resize:vertical;display:block}
 .ch .rd{color:var(--focus)}.ch .rd.done{color:var(--dim)}
 #lMsg:empty{display:none}
 #pLib .fine{max-width:none}
+#pLib .lh{column-span:all;margin:18px 0 4px;font-size:13px;color:var(--dim)}
+.attr{max-width:720px;margin:10px auto 0;text-align:center;font-size:12px;color:var(--dim)}
+.attr a{color:inherit}
 .note{text-align:center;font-size:15px;color:var(--dim);margin-top:14px}
 section{padding:clamp(72px,9vw,120px) 0 0}
 .lead{color:var(--dim);font-size:19px;max-width:32em;margin-bottom:28px}
@@ -208,7 +211,7 @@ footer a:hover{color:var(--ink)}
       </div>
       <p class="msg" id="lMsg" role="status"></p>
       <div class="list" id="lList"></div>
-      <p class="fine">Notes written by Sharp, following the NCERT syllabus. Your own NCERT PDF or EPUB opens with Paste text.</p>
+      <p class="fine">Notes written by Sharp, following the NCERT syllabus. Further reading is adapted from OpenStax books under CC BY 4.0. Your own NCERT PDF or EPUB opens with Paste text.</p>
     </div>
     <div class="panel" id="pPaste" hidden>
       <label for="mine">Paste notes, a chapter or an article</label>
@@ -226,6 +229,7 @@ footer a:hover{color:var(--ink)}
       <p class="msg" id="smsg">Anyone with the link opens this text at your speed. The text travels inside the link, so nothing is stored on a server.</p>
     </div>
   </div>
+  <p class="fine attr" id="attr" hidden></p>
   <p class="note">Nothing is uploaded. Works in any phone browser.<span class="kbd"> Space bar plays and pauses, arrow keys skip.</span></p>
 
   <section id="time">
@@ -300,6 +304,23 @@ let words=[],i=0,on=false,tm=null,key="s0",title=S[0].t,text=S[0].x;
 const W=$("w"),wpm=$("wpm"),pick=$("pick");
 let cum=[0];
 const LIBP="library/",SUB=["Physics","Chemistry","Biology","Maths"],got={};
+const OSB={up1:{u:"https://pressbooks.online.ucf.edu/osuniversityphysics",n:"University Physics Volume 1",y:2016,o:"openstax.org/details/books/university-physics-volume-1"},
+ up2:{u:"https://pressbooks.online.ucf.edu/osuniversityphysics2",n:"University Physics Volume 2",y:2016,o:"cnx.org/contents/7a0f9770-1c44-4acd-9920-1cd9a99f2a1e@16.7"},
+ che:{u:"https://pressbooks.openedmb.ca/chemistry2e2019",n:"Chemistry 2e",y:2019,o:"openstax.org/details/books/chemistry-2e"},
+ bio:{u:"https://bccampusbiology.pressbooks.tru.ca",n:"Biology 2e",y:2018,o:"cnx.org/contents/8d50a0af-948b-4204-a71d-4826cba765b8@14.24"}};
+function osClean(html){const d=new DOMParser().parseFromString(html,"text/html");
+  d.querySelectorAll("figure,.bc-figure,.wp-caption,table,math,script,style,.textbox,.interactive,.summary,.multiple-choice,.critical-thinking,.free-response,.review-questions,.exercises,.problems,.conceptual-questions,.key-equations,.glossary,img,sup,sub,.footnote,.MathJax,mjx-container").forEach(e=>e.remove());
+  const out=[];d.querySelectorAll("h2,h3,h4,p,li").forEach(el=>{if(el.tagName!=="LI"&&el.closest("li"))return;let t=el.textContent.replace(/\s+/g," ");
+    t=t.replace(/\((?:see |as shown in |as in )?(?:Figure|Table|Example|Equation)[^)]*\)/g,"").replace(/\s+([,.;:])/g,"$1").trim();const h=/^H/.test(el.tagName);
+    if(!h&&t.split(" ").length<4)return;if(/[=<>^\\]|\b[a-z]\s*\/\s*[a-z]\b/.test(t))return;
+    if(h){if(/^(learning objectives|check your understanding|example|strategy|solution|significance|link to learning|interactive)/i.test(t))return;t=t.replace(/\.$/,"")+"."}
+    else t=(t.match(/[^.!?]+[.!?]+["”')]*|[^.!?]+$/g)||[t]).filter(x=>!/\b(Figure|Table|Example)\b/.test(x)).join(" ").trim();
+    if(t)out.push(t)});
+  let w=0;const keep=[];for(const t of out){const n=t.split(" ").length;if(w+n>2500&&w>400)break;keep.push(t);w+=n}
+  return keep.join(" ").replace(/\u2014/g,", ").replace(/\u2013/g," to ").replace(/\s+/g," ").trim()}
+async function osChap(id){const e=(await libIndex()).find(c=>c.id===id),b=e&&OSB[e.b];if(!b||!/^\d+$/.test(String(e.p)))throw new Error("os");
+  const c=await getJ(b.u+"/wp-json/pressbooks/v2/chapters/"+e.p),x=osClean(c&&c.content&&c.content.rendered||"");if(x.split(" ").length<100)throw new Error("empty");
+  return {t:(e.s+" "+e.c+": "+e.t).slice(0,80),x,a:"From "+b.n+" by OpenStax, Rice University ("+b.y+"), CC BY 4.0. Free at "+b.o+". Adapted by Sharp: figures, equations, tables and exercises removed.",l:String(c.link||"")}}
 const okId=s=>typeof s==="string"&&/^[a-z0-9-]{1,60}$/.test(s);
 let lib=null,libP=null,lf={s:"Physics",c:11},recent=[],mineT=null,curV="s0";
 try{const f=JSON.parse(LS.get("sharp-lib-f")||"null");if(f&&SUB.includes(f.s)&&(f.c===11||f.c===12))lf=f}catch(e){}
@@ -320,16 +341,17 @@ function play(){if(!words.length)return;if(i>=words.length-1)i=0;on=true;pico(tr
 function stop(){on=false;clearTimeout(tm);pico(false);$("reader").classList.remove("on");save()}
 function toggle(){on?stop():play()}
 function hashKey(s){let h=0;for(let k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))|0;return "t"+(h>>>0).toString(36)}
-function load(t,x,k){stop();title=t;text=x;key=k;words=x.trim().split(/\s+/).filter(Boolean);cum=[0];for(let k=0;k<words.length;k++)cum.push(cum[k]+mult(words[k]));i=Math.min(+LS.get("sharp-pos-"+k)||0,Math.max(0,words.length-1));if(i>0)show(i);else idle();$("link").value="";$("pShare").hidden||makeLink()}
+function load(t,x,k){stop();{const A=$("attr"),g=got[k];A.hidden=!(g&&g.a);A.textContent="";if(g&&g.a){A.append(g.a+" ");if(/^https:\/\//.test(g.l)){const a=document.createElement("a");a.href=g.l;a.target="_blank";a.rel="noopener";a.textContent="Original section";A.append(a)}}}title=t;text=x;key=k;words=x.trim().split(/\s+/).filter(Boolean);cum=[0];for(let k=0;k<words.length;k++)cum.push(cum[k]+mult(words[k]));i=Math.min(+LS.get("sharp-pos-"+k)||0,Math.max(0,words.length-1));if(i>0)show(i);else idle();$("link").value="";$("pShare").hidden||makeLink()}
 function options(extra){if(extra!==undefined)mineT=extra;pick.textContent="";const add=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;pick.appendChild(o)};S.forEach((c,k)=>add("s"+k,c.t));if(mineT)add("mine",mineT);recent.forEach(c=>add("l:"+c.id,c.t));pick.value=curV}
 async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("http");return r.json()}
 function libIndex(){return libP||(libP=getJ(LIBP+"index.json").then(d=>{if(!d||!Array.isArray(d.chapters))throw new Error("index");return lib=d.chapters.filter(c=>c&&okId(c.id))}).catch(e=>{libP=null;throw e}))}
-async function chap(id){if(!got[id]){const d=await getJ(LIBP+id+".json");if(!d||typeof d.x!=="string"||!d.x.trim())throw new Error("empty");got[id]={t:((d.s&&d.c?d.s+" "+d.c+": ":"")+(d.t||"Chapter")).slice(0,80),x:d.x}}return got[id]}
+async function chap(id){if(!got[id]&&id.startsWith("os-")){got[id]=await osChap(id)}if(!got[id]){const d=await getJ(LIBP+id+".json");if(!d||typeof d.x!=="string"||!d.x.trim())throw new Error("empty");got[id]={t:((d.s&&d.c?d.s+" "+d.c+": ":"")+(d.t||"Chapter")).slice(0,80),x:d.x}}return got[id]}
 function readLib(id,c){recent=[{id,t:c.t},...recent.filter(r=>r.id!==id)].slice(0,6);LS.set("sharp-lib-recent",JSON.stringify(recent));LS.set("sharp-last",id);curV="l:"+id;options();load(c.t,c.x,id)}
 function renderLib(){document.querySelectorAll("#pLib .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s?b.dataset.s===lf.s:+b.dataset.c===lf.c)));if(!lib)return;
   const L=$("lList"),rows=lib.filter(c=>c.s===lf.s&&+c.c===lf.c).sort((a,b)=>a.n-b.n),sp=(cl,t)=>{const e=document.createElement("span");if(cl)e.className=cl;e.textContent=t;return e};L.textContent="";
   $("lMsg").textContent=rows.length?"":"No "+lf.s+" chapters for class "+lf.c+" yet. Paste text opens your own.";
-  rows.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ch";b.dataset.id=c.id;const pos=+LS.get("sharp-pos-"+c.id)||0,pc=c.w>1?Math.round(pos/(c.w-1)*100):0;
+  rows.sort((a,b)=>(a.k==="os")-(b.k==="os")||a.n-b.n);let hd=false;
+  rows.forEach(c=>{if(c.k==="os"&&!hd){hd=true;const h=document.createElement("p");h.className="lh";h.textContent="Further reading from OpenStax";L.appendChild(h)}const b=document.createElement("button");b.type="button";b.className="ch";b.dataset.id=c.id;const pos=+LS.get("sharp-pos-"+c.id)||0,pc=c.w>1?Math.round(pos/(c.w-1)*100):0;
     b.append(sp("",c.n),document.createTextNode(c.t),sp("rd"+(pc>=97?" done":""),pos>0?(pc>=97?"Read":Math.max(1,pc)+"% read"):""),sp("m",Math.max(1,Math.round(c.w*1.3/ +wpm.value))+" min"));L.appendChild(b)})}
 async function openLib(){save();renderLib();const m=$("lMsg");if(!lib){m.textContent="Loading chapters...";try{await libIndex()}catch(e){m.textContent="Could not load the library. Check your connection and try again.";return}}renderLib();$("pLib").scrollIntoView({block:"nearest"})}
 pick.addEventListener("change",()=>{const v=pick.value;
