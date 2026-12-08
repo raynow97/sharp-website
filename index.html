@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharp. Read one word at a time.</title>
-<meta name="description" content="Sharp is a free reader that shows text one word at a time at the speed you choose. Paste notes, open a PDF, or share a chapter with your class. No signup.">
+<meta name="description" content="Sharp is a free reader that shows text one word at a time at the speed you choose. Paste notes, open a PDF or EPUB, or share a chapter with your class. No signup.">
 <meta name="claude:search" content="Sharp is a free speed reading website. A two-tone headline sits above a working reader that shows one word at a time, with sample chapters, a speed slider, paste and PDF import, and share links for teachers. A time calculator compares a chapter at the average reading speed of 238 words per minute with a chosen speed. Warm off-white and near-black neutral design with slightly rounded corners and a light and dark mode switch.">
 <meta property="og:title" content="Sharp. Read one word at a time.">
 <meta property="og:description" content="Free reader for students and teachers. No signup.">
@@ -100,6 +100,20 @@ textarea{min-height:130px;resize:vertical;display:block}
 .row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
 .row .grow{flex:1 1 200px}
 .msg{font-size:15px;color:var(--dim);margin-top:8px;min-height:1.4em}
+.lf{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.chip:hover{background:var(--hover);border-color:var(--dim)}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.list{margin-top:14px;border-top:1px solid var(--line);columns:2;column-gap:36px}
+.list:empty{display:none}
+.ch{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto auto;gap:12px;align-items:baseline;width:100%;min-height:48px;padding:13px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:16px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;break-inside:avoid;transition:background-color .15s}
+.ch:hover{background:var(--hover)}
+.ch span{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch .m{text-align:right;min-width:3.4em}
+.ch .rd{color:var(--focus)}.ch .rd.done{color:var(--dim)}
+#lMsg:empty{display:none}
+#pLib .fine{max-width:none}
 .note{text-align:center;font-size:15px;color:var(--dim);margin-top:14px}
 section{padding:clamp(72px,9vw,120px) 0 0}
 .lead{color:var(--dim);font-size:19px;max-width:32em;margin-bottom:28px}
@@ -135,9 +149,9 @@ footer a:hover{color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(hover:none){.kbd{display:none}}
 @media(max-width:860px){.calc{grid-template-columns:1fr}.field{max-width:420px}}
-@media(max-width:760px){.links,.kbd{display:none}.steps{grid-template-columns:1fr;gap:4px}
+@media(max-width:760px){.links,.kbd{display:none}.steps{grid-template-columns:1fr;gap:4px}.list{columns:1}
   .ctl{grid-template-columns:1fr;gap:2px;padding:12px 16px 10px}.tp{justify-content:center;order:-1}.meta{text-align:center;padding:2px 0 4px}}
-@media(max-width:560px){.top{padding:6px 10px 10px 14px}.pct{padding-right:2px}.top .btn{flex:1 1 40%}.top select{flex:1 1 calc(100% - 70px)}
+@media(max-width:560px){.top{padding:6px 10px 10px 14px}.pct{padding-right:2px}.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.top select{grid-column:1/3}.pct{text-align:right}.top .btn{padding:0 6px}.lf .chips:first-child{width:100%;flex-wrap:nowrap}.lf .chips:first-child .chip{flex:1 1 auto;padding:0 6px}
   .nums{grid-template-columns:1fr 1fr;gap:24px 16px}.nums .save{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
   .nums .save b{font-size:64px}.lead,.sum{font-size:18px}}
 @media(max-width:480px){.ctx{display:none}.word{height:clamp(140px,21vh,180px)}}
@@ -155,7 +169,7 @@ footer a:hover{color:var(--ink)}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">Sharp</a>
-  <div class="links"><a href="#time">Time saved</a><a href="#how">How it works</a><a href="#teachers">For teachers</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#reader" id="navLib">Library</a><a href="#time">Time saved</a><a href="#how">How it works</a><a href="#teachers">For teachers</a><a href="#faq">FAQ</a></div>
   <button class="btn sm" id="theme" type="button">Dark</button>
 </div></nav>
 
@@ -169,6 +183,7 @@ footer a:hover{color:var(--ink)}
     <div class="top">
       <select id="pick" aria-label="Choose what to read"></select>
       <span class="pct" id="pct">0%</span>
+      <button class="btn sm" id="bLib" type="button" aria-expanded="false">Library</button>
       <button class="btn sm" id="bPaste" type="button" aria-expanded="false">Paste text</button>
       <button class="btn sm" id="bShare" type="button" aria-expanded="false">Share link</button>
     </div>
@@ -184,13 +199,22 @@ footer a:hover{color:var(--ink)}
       </div>
       <p class="meta" id="left"></p>
     </div>
+    <div class="panel" id="pLib" hidden>
+      <div class="lf">
+        <div class="chips" role="group" aria-label="Subject"><button class="chip" type="button" data-s="Physics">Physics</button><button class="chip" type="button" data-s="Chemistry">Chemistry</button><button class="chip" type="button" data-s="Biology">Biology</button><button class="chip" type="button" data-s="Maths">Maths</button></div>
+        <div class="chips" role="group" aria-label="Class"><button class="chip" type="button" data-c="11">Class 11</button><button class="chip" type="button" data-c="12">Class 12</button></div>
+      </div>
+      <p class="msg" id="lMsg" role="status"></p>
+      <div class="list" id="lList"></div>
+      <p class="fine">Notes written by Sharp, following the NCERT syllabus. Your own NCERT PDF or EPUB opens with Paste text.</p>
+    </div>
     <div class="panel" id="pPaste" hidden>
       <label for="mine">Paste notes, a chapter or an article</label>
       <textarea id="mine" placeholder="Paste text here"></textarea>
       <div class="row">
         <button class="btn pri sm" id="go" type="button">Read this</button>
-        <label class="btn sm" style="margin:0;font-weight:500">Open a file<input class="sr" type="file" id="file" accept=".txt,.pdf,text/plain,application/pdf"></label>
-        <span>.txt or .pdf. Stays on your device.</span>
+        <label class="btn sm" style="margin:0;font-weight:500">Open a file<input class="sr" type="file" id="file" accept=".txt,.pdf,.epub,text/plain,application/pdf,application/epub+zip"></label>
+        <span>.txt, .pdf or .epub. Stays on your device.</span>
       </div>
       <p class="msg" id="fmsg"></p>
     </div>
@@ -228,7 +252,7 @@ footer a:hover{color:var(--ink)}
   <section id="how">
     <h2>Three steps, <span>no account.</span></h2>
     <div class="steps">
-      <div><b>Pick or paste</b><p>A sample chapter, your notes, or a PDF. Nothing leaves your device.</p></div>
+      <div><b>Pick or paste</b><p>A chapter from the library, your notes, a PDF or an EPUB. Your own text stays on your device.</p></div>
       <div><b>Set your speed</b><p>Start at 250. Go up when it feels easy.</p></div>
       <div><b>Press play</b><p>Sharp remembers where you stopped, on this browser.</p></div>
     </div>
@@ -273,6 +297,11 @@ const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let words=[],i=0,on=false,tm=null,key="s0",title=S[0].t,text=S[0].x;
 const W=$("w"),wpm=$("wpm"),pick=$("pick");
 let cum=[0];
+const LIBP="library/",SUB=["Physics","Chemistry","Biology","Maths"],got={};
+const okId=s=>typeof s==="string"&&/^[a-z0-9-]{1,60}$/.test(s);
+let lib=null,libP=null,lf={s:"Physics",c:11},recent=[],mineT=null,curV="s0";
+try{const f=JSON.parse(LS.get("sharp-lib-f")||"null");if(f&&SUB.includes(f.s)&&(f.c===11||f.c===12))lf=f}catch(e){}
+try{const r=JSON.parse(LS.get("sharp-lib-recent")||"[]");if(Array.isArray(r))recent=r.filter(c=>c&&okId(c.id)&&typeof c.t==="string").slice(0,6)}catch(e){}
 const mult=w=>{let m=1;if(/[.!?]["')]?$/.test(w))m=2;else if(/[,;:]$/.test(w))m=1.5;if(w.length>8)m*=1.2;return m};
 const dur=ms=>{const s=ms/1000;return s<55?Math.max(1,Math.round(s/5)*5)+" sec":Math.round(s/60)+" min"};
 const rest=k=>(cum[words.length]-cum[k])*60000/ +wpm.value;
@@ -290,31 +319,64 @@ function stop(){on=false;clearTimeout(tm);pico(false);$("reader").classList.remo
 function toggle(){on?stop():play()}
 function hashKey(s){let h=0;for(let k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))|0;return "t"+(h>>>0).toString(36)}
 function load(t,x,k){stop();title=t;text=x;key=k;words=x.trim().split(/\s+/).filter(Boolean);cum=[0];for(let k=0;k<words.length;k++)cum.push(cum[k]+mult(words[k]));i=Math.min(+LS.get("sharp-pos-"+k)||0,Math.max(0,words.length-1));if(i>0)show(i);else idle();$("link").value="";$("pShare").hidden||makeLink()}
-function options(extra){pick.innerHTML=S.map((c,k)=>'<option value="s'+k+'"></option>').join("")+(extra?'<option value="mine"></option>':"");S.forEach((c,k)=>pick.options[k].textContent=c.t);if(extra)pick.options[S.length].textContent=extra}
-pick.addEventListener("change",()=>{const v=pick.value;if(v==="mine")return;const s=S[+v.slice(1)];load(s.t,s.x,v)});
-function readMine(t,x){LS.set("sharp-mine",JSON.stringify({t,x}));options(t);pick.value="mine";load(t,x,hashKey(x))}
+function options(extra){if(extra!==undefined)mineT=extra;pick.textContent="";const add=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;pick.appendChild(o)};S.forEach((c,k)=>add("s"+k,c.t));if(mineT)add("mine",mineT);recent.forEach(c=>add("l:"+c.id,c.t));pick.value=curV}
+async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("http");return r.json()}
+function libIndex(){return libP||(libP=getJ(LIBP+"index.json").then(d=>{if(!d||!Array.isArray(d.chapters))throw new Error("index");return lib=d.chapters.filter(c=>c&&okId(c.id))}).catch(e=>{libP=null;throw e}))}
+async function chap(id){if(!got[id]){const d=await getJ(LIBP+id+".json");if(!d||typeof d.x!=="string"||!d.x.trim())throw new Error("empty");got[id]={t:((d.s&&d.c?d.s+" "+d.c+": ":"")+(d.t||"Chapter")).slice(0,80),x:d.x}}return got[id]}
+function readLib(id,c){recent=[{id,t:c.t},...recent.filter(r=>r.id!==id)].slice(0,6);LS.set("sharp-lib-recent",JSON.stringify(recent));LS.set("sharp-last",id);curV="l:"+id;options();load(c.t,c.x,id)}
+function renderLib(){document.querySelectorAll("#pLib .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s?b.dataset.s===lf.s:+b.dataset.c===lf.c)));if(!lib)return;
+  const L=$("lList"),rows=lib.filter(c=>c.s===lf.s&&+c.c===lf.c).sort((a,b)=>a.n-b.n),sp=(cl,t)=>{const e=document.createElement("span");if(cl)e.className=cl;e.textContent=t;return e};L.textContent="";
+  $("lMsg").textContent=rows.length?"":"No "+lf.s+" chapters for class "+lf.c+" yet. Paste text opens your own.";
+  rows.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="ch";b.dataset.id=c.id;const pos=+LS.get("sharp-pos-"+c.id)||0,pc=c.w>1?Math.round(pos/(c.w-1)*100):0;
+    b.append(sp("",c.n),document.createTextNode(c.t),sp("rd"+(pc>=97?" done":""),pos>0?(pc>=97?"Read":Math.max(1,pc)+"% read"):""),sp("m",Math.max(1,Math.round(c.w*1.3/ +wpm.value))+" min"));L.appendChild(b)})}
+async function openLib(){save();renderLib();const m=$("lMsg");if(!lib){m.textContent="Loading chapters...";try{await libIndex()}catch(e){m.textContent="Could not load the library. Check your connection and try again.";return}}renderLib();$("pLib").scrollIntoView({block:"nearest"})}
+pick.addEventListener("change",()=>{const v=pick.value;
+  if(v.startsWith("l:")){const id=v.slice(2);chap(id).then(c=>{if(pick.value===v)readLib(id,c)}).catch(()=>{pick.value=curV;$("left").textContent="Could not open that chapter."});return}
+  curV=v;LS.set("sharp-last","");if(v==="mine"){let m=null;try{m=JSON.parse(LS.get("sharp-mine")||"null")}catch(e){}if(m&&m.x)load(m.t,m.x,hashKey(m.x));return}
+  const s=S[+v.slice(1)];load(s.t,s.x,v)});
+function readMine(t,x){LS.set("sharp-mine",JSON.stringify({t,x}));LS.set("sharp-last","");curV="mine";options(t);load(t,x,hashKey(x))}
 $("play").addEventListener("click",toggle);
 $("word").addEventListener("click",toggle);
 $("back").addEventListener("click",()=>{i=Math.max(0,i-10);show(i);save()});
 $("fwd").addEventListener("click",()=>{i=Math.min(words.length-1,i+10);show(i);save()});
 $("track").addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();i=Math.round((e.clientX-r.left)/r.width*(words.length-1));show(i);save()});
-wpm.addEventListener("input",()=>{$("wpmv").textContent=wpm.value+" wpm";LS.set("sharp-wpm",wpm.value);if(!on&&i===0)idle();else if(!on)show(i)});
-function panel(id,btn){const p=$(id),open=p.hidden;$("pPaste").hidden=true;$("pShare").hidden=true;$("bPaste").setAttribute("aria-expanded","false");$("bShare").setAttribute("aria-expanded","false");p.hidden=!open;$(btn).setAttribute("aria-expanded",String(open));return open}
+wpm.addEventListener("input",()=>{$("wpmv").textContent=wpm.value+" wpm";LS.set("sharp-wpm",wpm.value);if(!on&&i===0)idle();else if(!on)show(i);if(!$("pLib").hidden)renderLib()});
+const PN=[["pPaste","bPaste"],["pShare","bShare"],["pLib","bLib"]];
+function panel(id,btn){const open=id?$(id).hidden:false;PN.forEach(([p,b])=>{$(p).hidden=true;$(b).setAttribute("aria-expanded","false")});if(open){$(id).hidden=false;$(btn).setAttribute("aria-expanded","true")}return open}
+$("bLib").addEventListener("click",()=>{if(panel("pLib","bLib"))openLib()});
+$("navLib").addEventListener("click",()=>{if($("pLib").hidden){panel("pLib","bLib");openLib()}});
+$("pLib").addEventListener("click",async e=>{const f=e.target.closest(".chip");if(f){if(f.dataset.s)lf.s=f.dataset.s;else lf.c=+f.dataset.c;LS.set("sharp-lib-f",JSON.stringify(lf));renderLib();return}
+  const b=e.target.closest(".ch");if(!b||b.dataset.busy)return;const id=b.dataset.id,m=b.lastChild,old=m.textContent;b.dataset.busy="1";m.textContent="Opening...";
+  try{const c=await chap(id);readLib(id,c);panel();$("reader").scrollIntoView()}catch(err){delete b.dataset.busy;m.textContent=old;$("lMsg").textContent="Could not open that chapter. Try again."}});
 $("bPaste").addEventListener("click",()=>{if(panel("pPaste","bPaste"))$("mine").focus()});
 $("bShare").addEventListener("click",()=>{if(panel("pShare","bShare"))makeLink()});
-$("go").addEventListener("click",()=>{const v=$("mine").value.trim();if(!v){$("mine").focus();return}const first=v.split(/\s+/).slice(0,5).join(" ");readMine(first.length>40?first.slice(0,40)+"...":first+"...",v);panel("pPaste","bPaste");play()});
+$("go").addEventListener("click",()=>{const v=$("mine").value.trim();if(!v){$("mine").focus();return}const first=v.split(/\s+/).slice(0,5).join(" ");if(ftitle&&v===fx)readMine(ftitle,v);else readMine(first.length>40?first.slice(0,40)+"...":first+"...",v);panel("pPaste","bPaste");play()});
 let pdfReady=null;
 function loadPdfJs(){return pdfReady||(pdfReady=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok(window.pdfjsLib)};s.onerror=()=>{pdfReady=null;no(new Error("load"))};document.head.appendChild(s)}))}
+async function unzip(buf){const d=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let e=-1;for(let k=buf.byteLength-22;k>=Math.max(0,buf.byteLength-65557);k--)if(d.getUint32(k,true)===0x06054b50){e=k;break}if(e<0)throw new Error("zip");
+  const n=d.getUint16(e+10,true),files={};let o=d.getUint32(e+16,true);
+  for(let k=0;k<n;k++){if(d.getUint32(o,true)!==0x02014b50)break;const meth=d.getUint16(o+10,true),cs=d.getUint32(o+20,true),nl=d.getUint16(o+28,true),xl=d.getUint16(o+30,true),cl=d.getUint16(o+32,true),lo=d.getUint32(o+42,true);files[dec.decode(u8.subarray(o+46,o+46+nl))]={meth,cs,lo};o+=46+nl+xl+cl}
+  return async name=>{const f=files[name];if(!f)return null;const s=f.lo+30+d.getUint16(f.lo+26,true)+d.getUint16(f.lo+28,true),raw=u8.subarray(s,s+f.cs);if(f.meth===0)return dec.decode(raw);if(f.meth!==8)throw new Error("method");
+    const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return dec.decode(await new Response(st).arrayBuffer())}}
+function xml(s,html){const p=new DOMParser();let doc=p.parseFromString(s,html?"application/xhtml+xml":"application/xml");if(doc.querySelector("parsererror"))doc=p.parseFromString(s,"text/html");return doc}
+async function readEpub(buf,m){if(!window.DecompressionStream)throw new Error("old");const get=await unzip(buf);const con=await get("META-INF/container.xml");if(!con)throw new Error("epub");
+  const opfPath=xml(con).querySelector("rootfile").getAttribute("full-path"),opf=xml(await get(opfPath)),at=(h,b)=>decodeURIComponent(new URL(h,"http://e/"+b).pathname.slice(1));
+  const man={};opf.querySelectorAll("manifest > item").forEach(it=>man[it.getAttribute("id")]=it);const t=(opf.getElementsByTagNameNS("*","title")[0]||{}).textContent||"";
+  const spine=[...opf.querySelectorAll("spine > itemref")].filter(r=>r.getAttribute("linear")!=="no").map(r=>man[r.getAttribute("idref")]).filter(Boolean);let x="";
+  for(let k=0;k<spine.length;k++){m.textContent="Reading EPUB... part "+(k+1)+" of "+spine.length;const s=await get(at(spine[k].getAttribute("href"),opfPath));if(!s)continue;const doc=xml(s,true),b=doc.body||doc.documentElement;if(!b)continue;
+    b.querySelectorAll("script,style").forEach(el=>el.remove());b.querySelectorAll("p,div,br,li,tr,td,th,h1,h2,h3,h4,h5,h6,section,blockquote,dt,dd,figcaption").forEach(el=>el.append(" "));x+=b.textContent+"\n"}
+  return {t:t.trim(),x}}
+let ftitle=null,fx=null;
 $("file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const m=$("fmsg");try{
-  let x="";if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){m.textContent="Reading PDF...";const lib=await loadPdfJs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();x+=c.items.map(it=>it.str).join(" ")+"\n";m.textContent="Reading PDF... page "+p+" of "+doc.numPages}}else x=await f.text();
+  let x="",t=f.name.replace(/\.[^.]+$/,"");if(/\.epub$/i.test(f.name)||f.type==="application/epub+zip"){m.textContent="Reading EPUB...";const r=await readEpub(await f.arrayBuffer(),m);x=r.x;if(r.t)t=r.t}else if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){m.textContent="Reading PDF...";const lib=await loadPdfJs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();x+=c.items.map(it=>it.str).join(" ")+"\n";m.textContent="Reading PDF... page "+p+" of "+doc.numPages}}else x=await f.text();
   x=x.replace(/\s+/g," ").trim();if(!x){m.textContent="No text found. Scanned PDFs have no text to read.";return}
-  $("mine").value=x;m.textContent=f.name+": "+x.split(" ").length+" words. Press Read this.";
-}catch(err){m.textContent="Could not open that file. Try a .txt file or paste the text."}});
+  $("mine").value=x;ftitle=t.slice(0,80);fx=x;m.textContent=f.name+": "+x.split(" ").length+" words. Press Read this.";
+}catch(err){m.textContent=err.message==="old"?"This browser cannot open EPUB files. Update it, or paste the text.":"Could not open that file. Try a .txt file or paste the text."}});
 function b64u(bytes){let s="";for(let k=0;k<bytes.length;k++)s+=String.fromCharCode(bytes[k]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unb64u(s){const b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return "u"+b64u(raw);const st=new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "z"+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}
 async function unpack(s){const kind=s[0],bytes=unb64u(s.slice(1));let raw=bytes;if(kind==="z"){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));raw=new Uint8Array(await new Response(st).arrayBuffer())}return JSON.parse(new TextDecoder().decode(raw))}
-async function makeLink(){const base=location.origin&&location.origin!=="null"?location.origin+location.pathname:"https://getsharpapp.com/";const code=await pack({t:title,x:text,w:+wpm.value});$("link").value=base+"#r="+code;$("smsg").textContent=code.length>6000?"This link is long. Most chat apps still open it, but shorter passages share best.":"Anyone with the link opens this text at your speed. The text travels inside the link, so nothing is stored on a server."}
+async function makeLink(){const base=location.origin&&location.origin!=="null"?location.origin+location.pathname:"https://getsharpapp.com/";if(got[key]){$("link").value=base+"#c="+key+"&w="+wpm.value;$("smsg").textContent="Anyone with the link opens this chapter at your speed.";return}const code=await pack({t:title,x:text,w:+wpm.value});$("link").value=base+"#r="+code;$("smsg").textContent=code.length>6000?"This link is long. Most chat apps still open it, but shorter passages share best.":"Anyone with the link opens this text at your speed. The text travels inside the link, so nothing is stored on a server."}
 $("copy").addEventListener("click",async()=>{const l=$("link");try{await navigator.clipboard.writeText(l.value);$("copy").textContent="Copied"}catch(e){l.select();$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy link",1800)});
 $("tryShare").addEventListener("click",()=>{if($("pPaste").hidden)panel("pPaste","bPaste")});
 document.addEventListener("keydown",e=>{if(/^(TEXTAREA|INPUT|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();toggle()}else if(e.code==="ArrowLeft"){i=Math.max(0,i-10);show(i)}else if(e.code==="ArrowRight"){i=Math.min(words.length-1,i+10);show(i)}});
@@ -336,7 +398,9 @@ options(mine&&mine.t);
 async function boot(){
   const h=location.hash;
   if(h.startsWith("#r=")){try{const o=await unpack(h.slice(3));if(o&&typeof o.x==="string"&&o.x.trim()){if(o.w>=100&&o.w<=700){wpm.value=o.w;$("wpmv").textContent=o.w+" wpm"}readMine(String(o.t||"Shared text").slice(0,80),o.x);history.replaceState(null,"",location.pathname+"#reader");$("reader").scrollIntoView();return}}catch(e){}}
-  if(mine&&mine.x){$("mine").value=mine.x;pick.value="mine";load(mine.t,mine.x,hashKey(mine.x))}else load(S[0].t,S[0].x,"s0");
+  if(mine&&mine.x){$("mine").value=mine.x;curV=pick.value="mine";load(mine.t,mine.x,hashKey(mine.x))}else load(S[0].t,S[0].x,"s0");
+  const c=h.match(/^#c=([a-z0-9-]{1,60})(?:&w=(\d+))?$/),last=c?c[1]:LS.get("sharp-last"),k0=key;
+  if(okId(last)){try{const d=await chap(last);if(on||key!==k0)return;if(c){const w=+c[2];if(w>=100&&w<=700){wpm.value=w;$("wpmv").textContent=w+" wpm"}}readLib(last,d);if(c){history.replaceState(null,"",location.pathname+"#reader");$("reader").scrollIntoView()}}catch(e){}}
 }
 boot();
 }
