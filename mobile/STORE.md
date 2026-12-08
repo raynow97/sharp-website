@@ -30,7 +30,7 @@ speed reading,jee,neet,revision,flashcards,ncert,notes,rsvp,study,physics,chemis
 - Data is encrypted in transit. Users can delete their account in the app.
 
 ## Review notes (Apple)
-Sharp is a multiplatform service. Users buy lifetime access on our website, and the app has no purchase button or link to buy (guideline 3.1.3(b)). Demo account: give the reviewers an email address that has Lifetime, and a fixed code. Set this up before you submit.
+Sharp is a multiplatform service. Users buy lifetime access on our website, and the app has no purchase button or link to buy (guideline 3.1.3(b)). Demo account: review@getsharpapp.com signs in with a password instead of a code (app/config.js REVIEW_EMAIL). Before you submit: in Supabase, Authentication > Users > Add user, with that email, a password and Auto Confirm on. Then set plan = 'lifetime' for it in the profiles table. Give both to the reviewers.
 
 ## Screenshots
 /mnt/project-files/sharp-store/ (iPhone 6.7" 1290x2796 and Android 1080x2400).

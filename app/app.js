@@ -389,6 +389,9 @@ function vSignin(step){shell("",true);if(step!=="code"){
    '<div class="stack-8"><h1 class="display">Sign in</h1><p class="sub">We will email you a 6-digit code. No password.</p></div><form id="ef" class="stack-12"><div class="field"><label class="label" for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" required value="'+esc(otpEmail)+'" placeholder="you@gmail.com"></div><p class="err" id="eerr" role="alert"></p><button class="btn btn--primary btn--block btn--lg" id="esend">Send code</button></form>'+
    '<p class="sub sub--sm">New here? The same step creates your account.</p></div>',"view--narrow");
   $("ef").onsubmit=async e=>{e.preventDefault();const v=$("em").value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$("eerr").textContent="Enter a valid email.";return}
+    if(C.REVIEW_EMAIL&&v===C.REVIEW_EMAIL.toLowerCase()){/* app store review account: password sign-in, since reviewers cannot read our emails */
+      let pw=$("pw");if(!pw){$("em").closest(".field").insertAdjacentHTML("afterend",'<div class="field"><label class="label" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>');$("pw").focus();return}
+      $("esend").disabled=true;const {error}=await sb.auth.signInWithPassword({email:v,password:pw.value});$("esend").disabled=false;if(error){$("eerr").textContent="Wrong password.";return}location.hash="#home";return}
     $("esend").disabled=true;$("eerr").textContent="";const {error}=await sb.auth.signInWithOtp({email:v,options:{shouldCreateUser:true}});$("esend").disabled=false;
     if(error){$("eerr").textContent=/rate/i.test(error.message)?"Too many codes asked for. Wait a minute and try again.":"Could not send the code. Check the email and try again.";return}
     otpEmail=v;resendAt=now()+30000;vSignin("code")};return}

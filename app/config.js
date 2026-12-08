@@ -7,6 +7,7 @@ window.SHARP_CONFIG = {
   PRICE: 500, MRP: 999,          // display only; the server sets the real amount
   SITE: "https://www.getsharpapp.com",
   CONTACT: "getsharpapp@gmail.com",
+  REVIEW_EMAIL: "review@getsharpapp.com", // App Store / Play review account; signs in with a password instead of a code
   // What a free account can open. Lifetime unlocks everything.
   FREE: { books: ["phy-11"], uploads: 1, cards: 30 }
 };
