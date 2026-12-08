@@ -1,0 +1,12 @@
+{
+  "appId": "com.getsharpapp.sharp",
+  "appName": "Sharp",
+  "webDir": "www",
+  "backgroundColor": "#f1efea",
+  "ios": { "contentInset": "never", "scheme": "Sharp" },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#f1efea", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true }
+  }
+}

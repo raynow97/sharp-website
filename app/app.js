@@ -46,6 +46,12 @@ function saveNow(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringi
 function setTheme(){const m=S.settings.theme;const t=m==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.dataset.theme=t;
   const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=t==="dark"?"#0e0e0d":"#f1efea"}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",setTheme);setTheme();
+/* native shell (Capacitor): status bar follows the theme, Android back button walks back */
+const NP=NATIVE&&window.Capacitor.Plugins||{};
+function nativeBar(){try{NP.StatusBar&&NP.StatusBar.setStyle({style:document.documentElement.dataset.theme==="dark"?"DARK":"LIGHT"})}catch(e){}}
+if(NATIVE){new MutationObserver(nativeBar).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});nativeBar();
+  try{NP.App&&NP.App.addListener("backButton",()=>{const h=location.hash;if(!h||h==="#home"||h==="#signin")NP.App.exitApp();else history.back()})}catch(e){}
+  try{NP.App&&NP.App.addListener("appStateChange",st=>{if(!st.isActive){saveNow()}})}catch(e){}}
 
 /* uploads text lives in IndexedDB (can be large) */
 const IDB={db:null,open(){return this.db||(this.db=new Promise((ok,no)=>{const r=indexedDB.open("sharp",1);r.onupgradeneeded=()=>r.result.createObjectStore("up");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
