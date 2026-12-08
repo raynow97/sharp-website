@@ -55,6 +55,8 @@ create table if not exists public.payments (
   created_at timestamptz not null default now()
 );
 
+create index if not exists payments_user_id_idx on public.payments (user_id, created_at desc);
+
 alter table public.profiles enable row level security;
 alter table public.progress enable row level security;
 alter table public.days enable row level security;
