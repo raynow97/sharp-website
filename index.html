@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sharp. Read one word at a time.</title>
-<meta name="description" content="Sharp is a free reader that shows text one word at a time at the speed you choose. Paste notes, open a PDF, or share a chapter with your class. No signup.">
+<meta name="description" content="Sharp is a free reader that shows text one word at a time at the speed you choose. Paste notes, open a PDF or EPUB, or share a chapter with your class. No signup.">
 <meta name="claude:search" content="Sharp is a free speed reading website. A two-tone headline sits above a working reader that shows one word at a time, with sample chapters, a speed slider, paste and PDF import, and share links for teachers. A time calculator compares a chapter at the average reading speed of 238 words per minute with a chosen speed. Warm off-white and near-black neutral design with slightly rounded corners and a light and dark mode switch.">
 <meta property="og:title" content="Sharp. Read one word at a time.">
 <meta property="og:description" content="Free reader for students and teachers. No signup.">
@@ -189,8 +189,8 @@ footer a:hover{color:var(--ink)}
       <textarea id="mine" placeholder="Paste text here"></textarea>
       <div class="row">
         <button class="btn pri sm" id="go" type="button">Read this</button>
-        <label class="btn sm" style="margin:0;font-weight:500">Open a file<input class="sr" type="file" id="file" accept=".txt,.pdf,text/plain,application/pdf"></label>
-        <span>.txt or .pdf. Stays on your device.</span>
+        <label class="btn sm" style="margin:0;font-weight:500">Open a file<input class="sr" type="file" id="file" accept=".txt,.pdf,.epub,text/plain,application/pdf,application/epub+zip"></label>
+        <span>.txt, .pdf or .epub. Stays on your device.</span>
       </div>
       <p class="msg" id="fmsg"></p>
     </div>
@@ -228,7 +228,7 @@ footer a:hover{color:var(--ink)}
   <section id="how">
     <h2>Three steps, <span>no account.</span></h2>
     <div class="steps">
-      <div><b>Pick or paste</b><p>A sample chapter, your notes, or a PDF. Nothing leaves your device.</p></div>
+      <div><b>Pick or paste</b><p>A sample chapter, your notes, a PDF or an EPUB. Nothing leaves your device.</p></div>
       <div><b>Set your speed</b><p>Start at 250. Go up when it feels easy.</p></div>
       <div><b>Press play</b><p>Sharp remembers where you stopped, on this browser.</p></div>
     </div>
@@ -302,14 +302,28 @@ wpm.addEventListener("input",()=>{$("wpmv").textContent=wpm.value+" wpm";LS.set(
 function panel(id,btn){const p=$(id),open=p.hidden;$("pPaste").hidden=true;$("pShare").hidden=true;$("bPaste").setAttribute("aria-expanded","false");$("bShare").setAttribute("aria-expanded","false");p.hidden=!open;$(btn).setAttribute("aria-expanded",String(open));return open}
 $("bPaste").addEventListener("click",()=>{if(panel("pPaste","bPaste"))$("mine").focus()});
 $("bShare").addEventListener("click",()=>{if(panel("pShare","bShare"))makeLink()});
-$("go").addEventListener("click",()=>{const v=$("mine").value.trim();if(!v){$("mine").focus();return}const first=v.split(/\s+/).slice(0,5).join(" ");readMine(first.length>40?first.slice(0,40)+"...":first+"...",v);panel("pPaste","bPaste");play()});
+$("go").addEventListener("click",()=>{const v=$("mine").value.trim();if(!v){$("mine").focus();return}const first=v.split(/\s+/).slice(0,5).join(" ");if(ftitle&&v===fx)readMine(ftitle,v);else readMine(first.length>40?first.slice(0,40)+"...":first+"...",v);panel("pPaste","bPaste");play()});
 let pdfReady=null;
 function loadPdfJs(){return pdfReady||(pdfReady=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok(window.pdfjsLib)};s.onerror=()=>{pdfReady=null;no(new Error("load"))};document.head.appendChild(s)}))}
+async function unzip(buf){const d=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let e=-1;for(let k=buf.byteLength-22;k>=Math.max(0,buf.byteLength-65557);k--)if(d.getUint32(k,true)===0x06054b50){e=k;break}if(e<0)throw new Error("zip");
+  const n=d.getUint16(e+10,true),files={};let o=d.getUint32(e+16,true);
+  for(let k=0;k<n;k++){if(d.getUint32(o,true)!==0x02014b50)break;const meth=d.getUint16(o+10,true),cs=d.getUint32(o+20,true),nl=d.getUint16(o+28,true),xl=d.getUint16(o+30,true),cl=d.getUint16(o+32,true),lo=d.getUint32(o+42,true);files[dec.decode(u8.subarray(o+46,o+46+nl))]={meth,cs,lo};o+=46+nl+xl+cl}
+  return async name=>{const f=files[name];if(!f)return null;const s=f.lo+30+d.getUint16(f.lo+26,true)+d.getUint16(f.lo+28,true),raw=u8.subarray(s,s+f.cs);if(f.meth===0)return dec.decode(raw);if(f.meth!==8)throw new Error("method");
+    const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return dec.decode(await new Response(st).arrayBuffer())}}
+function xml(s,html){const p=new DOMParser();let doc=p.parseFromString(s,html?"application/xhtml+xml":"application/xml");if(doc.querySelector("parsererror"))doc=p.parseFromString(s,"text/html");return doc}
+async function readEpub(buf,m){if(!window.DecompressionStream)throw new Error("old");const get=await unzip(buf);const con=await get("META-INF/container.xml");if(!con)throw new Error("epub");
+  const opfPath=xml(con).querySelector("rootfile").getAttribute("full-path"),opf=xml(await get(opfPath)),at=(h,b)=>decodeURIComponent(new URL(h,"http://e/"+b).pathname.slice(1));
+  const man={};opf.querySelectorAll("manifest > item").forEach(it=>man[it.getAttribute("id")]=it);const t=(opf.getElementsByTagNameNS("*","title")[0]||{}).textContent||"";
+  const spine=[...opf.querySelectorAll("spine > itemref")].filter(r=>r.getAttribute("linear")!=="no").map(r=>man[r.getAttribute("idref")]).filter(Boolean);let x="";
+  for(let k=0;k<spine.length;k++){m.textContent="Reading EPUB... part "+(k+1)+" of "+spine.length;const s=await get(at(spine[k].getAttribute("href"),opfPath));if(!s)continue;const doc=xml(s,true),b=doc.body||doc.documentElement;if(!b)continue;
+    b.querySelectorAll("script,style").forEach(el=>el.remove());b.querySelectorAll("p,div,br,li,tr,td,th,h1,h2,h3,h4,h5,h6,section,blockquote,dt,dd,figcaption").forEach(el=>el.append(" "));x+=b.textContent+"\n"}
+  return {t:t.trim(),x}}
+let ftitle=null,fx=null;
 $("file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const m=$("fmsg");try{
-  let x="";if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){m.textContent="Reading PDF...";const lib=await loadPdfJs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();x+=c.items.map(it=>it.str).join(" ")+"\n";m.textContent="Reading PDF... page "+p+" of "+doc.numPages}}else x=await f.text();
+  let x="",t=f.name.replace(/\.[^.]+$/,"");if(/\.epub$/i.test(f.name)||f.type==="application/epub+zip"){m.textContent="Reading EPUB...";const r=await readEpub(await f.arrayBuffer(),m);x=r.x;if(r.t)t=r.t}else if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){m.textContent="Reading PDF...";const lib=await loadPdfJs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();x+=c.items.map(it=>it.str).join(" ")+"\n";m.textContent="Reading PDF... page "+p+" of "+doc.numPages}}else x=await f.text();
   x=x.replace(/\s+/g," ").trim();if(!x){m.textContent="No text found. Scanned PDFs have no text to read.";return}
-  $("mine").value=x;m.textContent=f.name+": "+x.split(" ").length+" words. Press Read this.";
-}catch(err){m.textContent="Could not open that file. Try a .txt file or paste the text."}});
+  $("mine").value=x;ftitle=t.slice(0,80);fx=x;m.textContent=f.name+": "+x.split(" ").length+" words. Press Read this.";
+}catch(err){m.textContent=err.message==="old"?"This browser cannot open EPUB files. Update it, or paste the text.":"Could not open that file. Try a .txt file or paste the text."}});
 function b64u(bytes){let s="";for(let k=0;k<bytes.length;k++)s+=String.fromCharCode(bytes[k]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unb64u(s){const b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return "u"+b64u(raw);const st=new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "z"+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}
