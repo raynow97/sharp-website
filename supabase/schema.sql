@@ -62,9 +62,9 @@ alter table public.cards enable row level security;
 alter table public.payments enable row level security;
 
 drop policy if exists "own profile read" on public.profiles;
-create policy "own profile read" on public.profiles for select using (auth.uid() = id);
+create policy "own profile read" on public.profiles for select using ((select auth.uid()) = id);
 drop policy if exists "own profile update" on public.profiles;
-create policy "own profile update" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+create policy "own profile update" on public.profiles for update using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
 -- Users may change only these columns. plan and paid_at are set by the pay function.
 revoke update on public.profiles from authenticated, anon;
 grant update (name, social, settings) on public.profiles to authenticated;
@@ -72,11 +72,11 @@ grant update (name, social, settings) on public.profiles to authenticated;
 do $$ declare t text; begin
   foreach t in array array['progress','days','cards'] loop
     execute format('drop policy if exists "own rows" on public.%I', t);
-    execute format('create policy "own rows" on public.%I for all using (auth.uid() = user_id) with check (auth.uid() = user_id)', t);
+    execute format('create policy "own rows" on public.%I for all using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id)', t);
   end loop;
 end $$;
 drop policy if exists "own payments read" on public.payments;
-create policy "own payments read" on public.payments for select using (auth.uid() = user_id);
+create policy "own payments read" on public.payments for select using ((select auth.uid()) = user_id);
 
 -- Make a profile row for each new user.
 create or replace function public.handle_new_user() returns trigger
