@@ -1,0 +1,42 @@
+# Sharp accounts and payments: setup
+
+The app is at `/app/`. If `app/config.js` has no Supabase URL, the app runs in local mode. In local mode there are no accounts, and every book is open. Data stays on the device.
+
+## 1. Supabase (free plan)
+
+1. Create a project named `sharp` on the free plan. Region: Mumbai (`ap-south-1`).
+2. Open the SQL editor. Run `supabase/schema.sql`.
+3. Open **Authentication > Sign In / Providers > Email**. Turn on Email. Turn off "Confirm email" if it blocks the code flow.
+4. Open **Authentication > Emails > Magic Link**. Put the code in the template, for example: `Your Sharp code is {{ .Token }}`. The app asks for the 6-digit code, not a link.
+5. Open **Authentication > URL Configuration**. Set Site URL to `https://www.getsharpapp.com/app/`.
+6. Set up custom SMTP (**Authentication > Emails > SMTP**). The built-in mailer sends only a few emails an hour. Brevo's free plan sends 300 a day.
+7. Copy the project URL and the anon (public) key into `app/config.js`.
+
+Note: a free project pauses after 7 days with no use. Open the dashboard to restore it.
+
+## 2. Server functions
+
+Install the Supabase CLI, then run from the repo root:
+
+```
+supabase link --project-ref <ref>
+supabase functions deploy pay
+supabase functions deploy delete-account
+supabase secrets set RAZORPAY_KEY_ID=rzp_live_xxx RAZORPAY_KEY_SECRET=xxx PRICE_PAISE=50000
+```
+
+Never put the Razorpay key secret or the service role key in `app/config.js`. That file is public.
+
+## 3. Razorpay
+
+1. In the Razorpay dashboard, set payment capture to automatic.
+2. Put the public key id (`rzp_live_...`) in `app/config.js` as `RAZORPAY_KEY_ID`.
+3. Test once with test keys (`rzp_test_...`) before you go live.
+
+## 4. Free and paid
+
+`FREE` in `app/config.js` sets what a free account can open. The server is the only writer of `profiles.plan`. Users cannot set it themselves.
+
+## 5. Mobile apps
+
+The iOS and Android apps show no buy button and no link to buy. Users buy on the website and then sign in on the app. This follows the store rules for "multiplatform services".
