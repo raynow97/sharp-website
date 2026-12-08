@@ -219,7 +219,7 @@ function view(html,cls=""){const m=$("main");m.innerHTML='<div class="view '+cls
 let toastT=null;function toast(t){let e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2800)}
 function goUnlock(){if(NATIVE){toast("This book is part of Sharp Lifetime.");return}location.hash="#unlock"}
 const bar=p=>'<div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div>';
-function ring(p,sz=28){const r=sz/2-2,c=2*Math.PI*r;return '<svg class="ring" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+" "+sz+'" aria-hidden="true"><circle class="ring__track" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'"/><circle class="ring__fill" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke-dasharray="'+(c*p).toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 '+sz/2+" "+sz/2+')"/></svg>'}
+function ring(p,sz=28){const r=sz/2-2,c=2*Math.PI*r;return '<svg class="ring" width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+" "+sz+'" aria-hidden="true"><circle class="ring__track" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'"/>'+(p>0.005?'<circle class="ring__fill" cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" stroke-dasharray="'+(c*p).toFixed(1)+" "+c.toFixed(1)+'" transform="rotate(-90 '+sz/2+" "+sz/2+')"/>':'')+'</svg>'}
 function hello(){const h=new Date().getHours();return h<5?"Good night":h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 const dateLabel=()=>new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short"});
 function bookCard(b,k){const p=bookProg(b),lock=!canOpen(b);
