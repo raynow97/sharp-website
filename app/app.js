@@ -169,7 +169,7 @@ async function buy(btn,msg){if(NATIVE)return;if(!sb||!user){location.hash="#sign
   catch(e){btn.disabled=false;msg.textContent="Checkout could not open. Check your connection and try again."}}
 
 /* ---------- flashcards (rule-based, from the user's own text) ---------- */
-const BL="____",GEN=new Set("result answer value quantity thing way idea reason process method part case example point rule number unit term word name type kind form effect change answer first second last next constant factor.split(" "));
+const BL="____",GEN=new Set("result answer value quantity thing way idea reason process method part case example point rule number unit term word name type kind form effect change answer first second last next constant factor".split(" "));
 function makeCards(text,deck,src){const out=[],seen=new Set();
   const sents=text.replace(/\s+/g," ").split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(s=>s.trim()).filter(s=>/[.!?]$/.test(s));
   const add=(q,a)=>{a=a.replace(/^(the|a|an)\s+/i,"").replace(/[.,;:]+$/,"").trim();if(!a||a.split(" ").length>4||q.length<25||q.length>170)return;if(q.startsWith(BL)&&q.split(" ").length<7)return;if(/^(its|it|here|this|these|those|they|he|she|there|such)\b/i.test(q)||/\b(the opposite|the same|above|below|former|latter)\b/i.test(a+" "+q))return;if(/\b(power|times|of|and|or|to)$/i.test(a))return;const k=q.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({q,a})};
