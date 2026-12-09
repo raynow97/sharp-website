@@ -339,8 +339,8 @@ input,textarea,select{font-size:16px}
 @media(min-width:900px){
   :root{--pad:48px}
   .tabbar{display:none}
-  .rail{display:flex;position:sticky;top:0;height:100vh;background:var(--bg)}
-  .view{padding-top:40px;padding-bottom:64px}
+  .rail{display:flex;position:sticky;top:0;height:100vh;height:100dvh;background:var(--bg);padding-top:calc(env(safe-area-inset-top) + var(--s5));padding-bottom:calc(env(safe-area-inset-bottom) + var(--s5));padding-left:env(safe-area-inset-left)}
+  .view{padding-top:calc(env(safe-area-inset-top) + 40px);padding-bottom:calc(env(safe-area-inset-bottom) + 64px)}
   .grid-home{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s5)}
 }
 @media(max-width:899px){
