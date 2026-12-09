@@ -19,7 +19,7 @@ Sharp shows your notes one word at a time, at the speed you choose. Your eyes st
 - Sharp turns chapters into fill-in-the-blank flashcards. Study the due cards each day.
 - Light and dark themes.
 
-Sign in with your email. There is no password: we send a 6-digit code.
+Sign in with your email. There is no password: we send a one-time code.
 
 ## Keywords (iOS, 100 chars)
 speed reading,jee,neet,revision,flashcards,ncert,notes,rsvp,study,physics,chemistry,biology

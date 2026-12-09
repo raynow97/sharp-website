@@ -7,7 +7,7 @@ The app is at `/app/`. If `app/config.js` has no Supabase URL, the app runs in l
 1. Create a project named `sharp` on the free plan. Region: Mumbai (`ap-south-1`).
 2. Open the SQL editor. Run `supabase/schema.sql`. (Done 2026-12-09 for project `qqmtwvjyvylodtyrsfmq`, together with the functions.)
 3. Open **Authentication > Sign In / Providers > Email**. Turn on Email. Turn off "Confirm email" if it blocks the code flow.
-4. Open **Authentication > Emails**. In both the **Confirm signup** and **Magic Link** templates, put the code in the body, for example: `Your Sharp code is {{ .Token }}`. New users get Confirm signup and returning users get Magic Link. The app asks for the 6-digit code, not a link.
+4. Open **Authentication > Emails**. In both the **Confirm signup** and **Magic Link** templates, put the code in the body, for example: `Your Sharp code is {{ .Token }}`. New users get Confirm signup and returning users get Magic Link. The app asks for the code, not a link. Set `OTP_LEN` in app/config.js to match **Sign In / Providers > Email > Email OTP length** (now 8).
 5. Open **Authentication > URL Configuration**. Set Site URL to `https://www.getsharpapp.com/app/`.
 6. Set up custom SMTP (**Authentication > Emails > SMTP**). The built-in mailer sends only a few emails an hour. Brevo's free plan sends 300 a day.
 7. Copy the project URL and the anon (public) key into `app/config.js`.

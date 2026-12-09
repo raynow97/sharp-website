@@ -383,10 +383,10 @@ function vUnlock(){if(NATIVE){location.hash="#account";return}shell("",true);con
    '<p class="sub sub--sm" style="text-align:center">Institutions: bulk licences at '+esc(C.CONTACT||"")+"</p></div></div>");
   const b=$("buy");if(b)b.onclick=()=>buy(b,$("bmsg"))}
 
-let otpEmail="",resendAt=0,resendT=null;
+let otpEmail="",resendAt=0,resendT=null;const OTPN=+C.OTP_LEN||6; /* must match Supabase > Auth > Email > Email OTP length */
 function vSignin(step){shell("",true);if(step!=="code"){
   view('<div class="auth stack-16" style="display:flex;gap:var(--s6)"><div class="auth__hero"><svg viewBox="0 0 120 60" width="180" aria-hidden="true"><text x="60" y="40" text-anchor="middle" font-family="Geist,Inter,sans-serif" font-weight="300" font-size="34" letter-spacing="-1.5" fill="currentColor">Sh<tspan fill="var(--focus)">a</tspan>rp</text><path d="M60 2v8M60 50v8" stroke="currentColor" stroke-width="1"/></svg></div>'+
-   '<div class="stack-8"><h1 class="display">Sign in</h1><p class="sub">We will email you a 6-digit code. No password.</p></div><form id="ef" class="stack-12"><div class="field"><label class="label" for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" required value="'+esc(otpEmail)+'" placeholder="you@gmail.com"></div><p class="err" id="eerr" role="alert"></p><button class="btn btn--primary btn--block btn--lg" id="esend">Send code</button></form>'+
+   '<div class="stack-8"><h1 class="display">Sign in</h1><p class="sub">We will email you a '+OTPN+'-digit code. No password.</p></div><form id="ef" class="stack-12"><div class="field"><label class="label" for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" required value="'+esc(otpEmail)+'" placeholder="you@gmail.com"></div><p class="err" id="eerr" role="alert"></p><button class="btn btn--primary btn--block btn--lg" id="esend">Send code</button></form>'+
    '<p class="sub sub--sm">New here? The same step creates your account.</p></div>',"view--narrow");
   $("ef").onsubmit=async e=>{e.preventDefault();const v=$("em").value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$("eerr").textContent="Enter a valid email.";return}
     if(C.REVIEW_EMAIL&&v===C.REVIEW_EMAIL.toLowerCase()){/* app store review account: password sign-in, since reviewers cannot read our emails */
@@ -396,13 +396,13 @@ function vSignin(step){shell("",true);if(step!=="code"){
     if(error){$("eerr").textContent=/rate/i.test(error.message)?"Too many codes asked for. Wait a minute and try again.":"Could not send the code. Check the email and try again.";return}
     otpEmail=v;resendAt=now()+30000;vSignin("code")};return}
   view('<div class="auth stack-16" style="display:flex;gap:var(--s6)"><div class="stack-8"><h1 class="display">Enter the code</h1><p class="sub">Sent to '+esc(otpEmail)+'</p></div>'+
-   '<div class="otp" id="otp">'+[0,1,2,3,4,5].map(k=>'<span class="otp__box" data-k="'+k+'"></span>').join("")+'<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code"></div><p class="err" id="cerr" role="alert"></p>'+
+   '<div class="otp" id="otp" style="--n:'+OTPN+'">'+Array.from({length:OTPN},(_,k)=>k).map(k=>'<span class="otp__box" data-k="'+k+'"></span>').join("")+'<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="'+OTPN+'" aria-label="'+OTPN+'-digit code"></div><p class="err" id="cerr" role="alert"></p>'+
    '<button class="btn btn--primary btn--block btn--lg" id="cgo" disabled>Verify code</button><div class="meta"><button class="textlink textlink--quiet" id="resend" disabled>Resend</button><button class="textlink" id="diff">Use a different email</button></div></div>',"view--narrow");
   const inp=$("code"),boxes=[...document.querySelectorAll(".otp__box")];
-  const paint=()=>{const v=inp.value;boxes.forEach((b,k)=>{b.textContent=v[k]||"";b.classList.toggle("is-filled",!!v[k]);b.classList.toggle("is-active",k===Math.min(v.length,5)&&document.activeElement===inp)});$("cgo").disabled=v.length!==6};
-  const go=async()=>{if(inp.value.length!==6)return;$("cgo").disabled=true;$("cerr").textContent="";const {error}=await sb.auth.verifyOtp({email:otpEmail,token:inp.value,type:"email"});
+  const paint=()=>{const v=inp.value;boxes.forEach((b,k)=>{b.textContent=v[k]||"";b.classList.toggle("is-filled",!!v[k]);b.classList.toggle("is-active",k===Math.min(v.length,OTPN-1)&&document.activeElement===inp)});$("cgo").disabled=v.length!==OTPN};
+  const go=async()=>{if(inp.value.length!==OTPN)return;$("cgo").disabled=true;$("cerr").textContent="";const {error}=await sb.auth.verifyOtp({email:otpEmail,token:inp.value,type:"email"});
     if(error){$("cerr").textContent="That code did not work. Check it, or ask for a new one.";inp.value="";paint();inp.focus();return}location.hash="#home"};
-  inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,6);paint();if(inp.value.length===6)go()});inp.addEventListener("focus",paint);inp.addEventListener("blur",paint);
+  inp.addEventListener("input",()=>{inp.value=inp.value.replace(/\D/g,"").slice(0,OTPN);paint();if(inp.value.length===OTPN)go()});inp.addEventListener("focus",paint);inp.addEventListener("blur",paint);
   $("otp").onclick=()=>inp.focus();$("cgo").onclick=go;$("diff").onclick=()=>vSignin();
   const tick=()=>{const r=$("resend");if(!r)return clearInterval(resendT);const s=Math.ceil((resendAt-now())/1000);r.disabled=s>0;r.textContent=s>0?"Resend in 0:"+pad2(s):"Resend code"};clearInterval(resendT);resendT=setInterval(tick,1000);tick();
   $("resend").onclick=async()=>{await sb.auth.signInWithOtp({email:otpEmail,options:{shouldCreateUser:true}});resendAt=now()+30000;tick();toast("New code sent")};inp.focus()}
