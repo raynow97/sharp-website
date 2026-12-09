@@ -169,10 +169,10 @@ async function buy(btn,msg){if(NATIVE)return;if(!sb||!user){location.hash="#sign
   catch(e){btn.disabled=false;msg.textContent="Checkout could not open. Check your connection and try again."}}
 
 /* ---------- flashcards (rule-based, from the user's own text) ---------- */
-const BL="____",GEN=new Set("result answer value quantity thing way idea reason process method part case example point rule number unit term word name type kind form effect change answer first second last next".split(" "));
+const BL="____",GEN=new Set("result answer value quantity thing way idea reason process method part case example point rule number unit term word name type kind form effect change answer first second last next constant factor.split(" "));
 function makeCards(text,deck,src){const out=[],seen=new Set();
-  const sents=(text.replace(/\s+/g," ").match(/[^.!?]+[.!?]/g)||[]).map(s=>s.trim());
-  const add=(q,a)=>{a=a.replace(/^(the|a|an)\s+/i,"").replace(/[.,;:]+$/,"").trim();if(!a||a.split(" ").length>6||q.length<25||q.length>170)return;const k=q.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({q,a})};
+  const sents=text.replace(/\s+/g," ").split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(s=>s.trim()).filter(s=>/[.!?]$/.test(s));
+  const add=(q,a)=>{a=a.replace(/^(the|a|an)\s+/i,"").replace(/[.,;:]+$/,"").trim();if(!a||a.split(" ").length>4||q.length<25||q.length>170)return;if(q.startsWith(BL)&&q.split(" ").length<7)return;if(/^(its|it|here|this|these|those|they|he|she|there|such)\b/i.test(q)||/\b(the opposite|the same|above|below|former|latter)\b/i.test(a+" "+q))return;if(/\b(power|times|of|and|or|to)$/i.test(a))return;const k=q.toLowerCase();if(seen.has(k))return;seen.add(k);out.push({q,a})};
   for(const s of sents){const n=s.split(" ").length;if(n<6||n>40||/[=<>^\\]/.test(s))continue;let m;
     if(m=s.match(/^(.{8,}?)\b(is called|are called|is known as|are known as|is termed|are termed|is named)\s+(?:the |a |an )?([^,;]+?)[.!?]$/i)){add(m[1]+m[2]+" "+BL+".",m[3]);continue}
     if(m=s.match(/^(.*\bSI unit of [^,]+? is) (?:the )?([a-z][a-z\- ]{1,30}?)(?: \(.*\))?[.,]/i)){add(m[1]+" "+BL+".",m[2]);continue}
@@ -313,7 +313,7 @@ function vCards(){shell("cards");const all=liveCards(),decks={},lb=S.last&&bookO
   view('<header class="head"><h1 class="display">Flashcards</h1><span class="label">'+ks.length+(ks.length===1?" deck":" decks")+'</span></header>'+
    (all.length?'<div class="card crop duehero"><div class="due__num"><span class="num num--xl">'+due+'</span><span class="streak__unit">due<br>today</span></div>'+(due?'<a class="btn btn--primary" href="#study/all">Study all</a>':'<span class="label">All done</span>')+"</div>":"")+
    (ks.length?'<ul class="list card rows">'+ks.map((k,i)=>{const b=BOOKS[k],d=decks[k];return '<li><a class="deck__row" href="#deck/'+esc(k)+'"><span class="list__idx label">D'+pad2(i+1)+'</span><span class="list__body"><span class="list__title">'+esc(b?b.t:"Old deck")+'</span><span class="list__sub">'+d.n+' cards</span></span><span class="deck__counts"><span class="deck__due'+(d.due?"":" is-zero")+'"><b>'+d.due+'</b> due</span><span><b>'+d.nw+"</b> new</span></span></a></li>"}).join("")+"</ul>"
-    :'<div class="card crop stack-12"><span class="label">No cards yet</span><p class="sub">Sharp turns a book\'s key facts into fill-in-the-blank cards. You can also make cards from any book or upload.</p>'+(src?'<button class="btn btn--primary btn--block" id="mk">'+ic("cards")+"Make cards from "+esc(src.t)+(src.up?"":" "+esc(src.c||""))+"</button>":"")+'<a class="btn btn--ghost btn--block" href="#library">Pick a book</a><p class="sub" id="gmsg" role="status"></p></div>')+
+    :'<div class="card crop stack-12"><span class="label">No cards yet</span><p class="sub">Sharp turns a book\'s key facts into fill-in-the-blank cards. You can also make cards from any book or upload.</p>'+(src?'<button class="btn btn--primary btn--block" id="mk">'+ic("cards")+"Make cards from "+esc(src.t)+"</button>":"")+'<a class="btn btn--ghost btn--block" href="#library">Pick a book</a><p class="sub" id="gmsg" role="status"></p></div>')+
    '<p class="sub">Cards are made from your own books and uploads. '+(isPaid()?"":"Free accounts keep "+FREE.cards+" cards. ")+"Press Got it to see a card again in a few days, or Again to see it later today.</p>");
   const mk=$("mk");if(mk)mk.onclick=async()=>{mk.disabled=true;const n=await genForBook(src,$("gmsg"));mk.disabled=false;if(n)location.hash="#deck/"+src.id;else $("gmsg").textContent="No clear facts found in this book. Try another one."}}
 
