@@ -171,6 +171,7 @@ footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tm{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin-top:28px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .tm figure{flex:0 0 clamp(200px,24vw,260px);margin:0;scroll-snap-align:start}
+.phv{aspect-ratio:9/16;border-radius:7px;border:1px dashed var(--line2);background:var(--hover);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:14px}.phv svg{opacity:.6}
 .tm video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;border:1px solid var(--line2);background:var(--hover)}
 .tm figcaption{margin-top:10px;font-size:15px}.tm figcaption span{display:block;color:var(--dim)}
 .tmnav{display:flex;gap:8px;margin-top:4px}.tmnav .btn{min-height:40px;padding:0 14px}
@@ -276,9 +277,10 @@ footer a:hover{color:var(--ink)}
     <a class="btn pri cta" href="#reader" id="tryShare">Make a share link</a>
   </section>
 
-  <section id="voices" hidden>
+  <section id="voices">
     <h2>Students on Sharp</h2>
-    <div class="tm" id="tm" tabindex="0" aria-label="Student videos"></div>
+    <div class="tm" id="tm" tabindex="0" aria-label="Student videos"><figure class="ph"><div class="phv" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video coming soon</span></div><figcaption>JEE student<span>Placeholder</span></figcaption></figure><figure class="ph"><div class="phv" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video coming soon</span></div><figcaption>NEET student<span>Placeholder</span></figcaption></figure><figure class="ph"><div class="phv" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video coming soon</span></div><figcaption>Coaching teacher<span>Placeholder</span></figcaption></figure><figure class="ph"><div class="phv" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video coming soon</span></div><figcaption>Class 12 boards<span>Placeholder</span></figcaption></figure><figure class="ph"><div class="phv" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Video coming soon</span></div><figcaption>Your story<span>Placeholder</span></figcaption></figure></div>
+    <p class="fine" id="tmAsk">Using Sharp for JEE, NEET or boards? Send a 30-second vertical clip to <a href="mailto:getsharpapp@gmail.com?subject=My%20Sharp%20video">getsharpapp@gmail.com</a> and we may feature it here.</p>
     <div class="tmnav"><button class="btn" type="button" data-d="-1" aria-label="Previous videos">&larr;</button><button class="btn" type="button" data-d="1" aria-label="Next videos">&rarr;</button></div>
   </section>
 
@@ -443,14 +445,13 @@ boot();
 </script>
 <script>
 fetch("/testimonials/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(L=>{
-  L=(Array.isArray(L)?L:[]).filter(v=>v&&v.src);if(!L.length)return;
+  L=(Array.isArray(L)?L:[]).filter(v=>v&&v.src);if(!L.length)return;const ask=document.getElementById("tmAsk");if(ask)ask.hidden=true;
   const e=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const tm=document.getElementById("tm");
   tm.innerHTML=L.map(v=>'<figure><video src="'+e(v.src)+'"'+(v.poster?' poster="'+e(v.poster)+'"':"")+' controls playsinline preload="none"></video><figcaption>'+e(v.name)+(v.role?'<span>'+e(v.role)+'</span>':"")+'</figcaption></figure>').join("");
   tm.addEventListener("play",ev=>tm.querySelectorAll("video").forEach(x=>{if(x!==ev.target)x.pause()}),true);
   document.querySelectorAll(".tmnav button").forEach(b=>b.onclick=()=>tm.scrollBy({left:+b.dataset.d*tm.clientWidth*.8,behavior:"smooth"}));
-  document.getElementById("voices").hidden=false;
-}).catch(()=>{});
+  }).catch(()=>{});
 </script>
 </body>
 </html>
