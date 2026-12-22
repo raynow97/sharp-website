@@ -7,11 +7,11 @@ This folder wraps the web app in `../app` with Capacitor. One codebase serves th
 Needs Node 24 or newer, Xcode (iOS) and Android Studio (Android).
 
 1. Run `npm install`.
-2. Run `npm run ios` or `npm run android`. This copies `../app` and `../library` into `www/`, syncs, and opens the native project.
+2. Run `npm run ios` or `npm run android`. This copies `../app`, `../shared`, `../vendor` and `../library` into `www/`, syncs, and opens the native project.
 3. In Xcode, set your Team under Signing. Then run on your phone.
 4. In Android Studio, press Run with your phone connected (USB debugging on).
 
-After any change in `../app`, run `npm run sync`.
+After any change in those folders, run `npm run sync`.
 
 ## Notes
 
