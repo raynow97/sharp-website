@@ -10,5 +10,7 @@ window.SHARP_CONFIG = {
   CONTACT: "getsharpapp@gmail.com",
   REVIEW_EMAIL: "review@getsharpapp.com", // App Store / Play review account; signs in with a password instead of a code
   // What a free account can open. Lifetime unlocks everything.
-  FREE: { books: ["phy-11"], uploads: 1, cards: 30 }
+  FREE: { books: ["phy-11"], uploads: 1, cards: 30 },
+  // true: the homepage library opens only FREE.books. false: it opens every chapter with no account.
+  HOMEPAGE_LIMIT: true
 };

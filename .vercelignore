@@ -1,3 +1,6 @@
 mobile/
 supabase/
 docs/
+tests/
+.prettierrc
+README.md
