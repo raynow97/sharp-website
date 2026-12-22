@@ -1,0 +1,13 @@
+/* Settings from config.js (public values only), and what kind of place the app runs in. */
+export const config = window.SHARP_CONFIG || {};
+export const NATIVE = !!(
+  window.Capacitor &&
+  window.Capacitor.isNativePlatform &&
+  window.Capacitor.isNativePlatform()
+);
+export const LIBRARY_URL = config.LIB || (NATIVE ? "library/" : "../library/");
+export const ONLINE = !!(config.SUPABASE_URL && config.SUPABASE_ANON_KEY);
+export const FREE = config.FREE || { books: ["phy-11"], uploads: 1, cards: 30 };
+
+/** Address of a page on the website. The phone apps do not carry these pages, so they open the live site. */
+export const sitePage = (name) => (NATIVE ? `${config.SITE || ""}/${name}/` : `../${name}/`);

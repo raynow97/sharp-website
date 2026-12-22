@@ -1,0 +1,16 @@
+{
+  "name": "sharp-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "lint": "cd .. && tests/node_modules/.bin/eslint --config tests/eslint.config.mjs . && tests/node_modules/.bin/prettier --check app/js shared home sw.js tests/*.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "eslint": "^9.0.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.63.0",
+    "prettier": "^3.10.0"
+  }
+}

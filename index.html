@@ -7,184 +7,19 @@
 <meta name="description" content="Sharp is a free reader that shows text one word at a time at the speed you choose. Paste notes, open a PDF or EPUB, or share a chapter with your class. No signup.">
 <meta name="claude:search" content="Sharp is a free speed reading website. A two-tone headline sits above a working reader that shows one word at a time, with sample chapters, a speed slider, paste and PDF import, and share links for teachers. A time calculator compares a chapter at the average reading speed of 238 words per minute with a chosen speed. Warm off-white and near-black neutral design with slightly rounded corners and a light and dark mode switch.">
 <meta property="og:title" content="Sharp. Read one word at a time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.getsharpapp.com/">
+<meta property="og:image" content="https://www.getsharpapp.com/icons/icon-512.png">
+<link rel="canonical" href="https://www.getsharpapp.com/">
 <meta property="og:description" content="Free reader for students and teachers. No signup.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem("sharp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-/* VOICE calm and sophisticated, few words; a sibling of the Final Leap product pages
-   IDEA the page is the product: one word lifted out of a printed page
-   PICTURE the working reader card, one large word held in a reticle, one coloured focus letter
-   COLOUR warm off-white / near-black, neutral greys; orange only on the focus letter,
-          the progress fill while playing, and the minutes saved
-   TYPE Inter Tight 600 display + Inter
-   LAYOUT centred headline, reader card right under it, all above the fold; short left-aligned sections below
-   MOTION one rise on load, a slow ring on play until first use; all off under reduced motion */
-:root{color-scheme:light;--bg:#f1efea;--card:#f8f7f3;--ink:#151514;--dim:#6b675f;--line:#dcd9d1;--line2:#c9c5bb;--hover:#ebe8e1;--btn:#151514;--btnink:#f8f7f3;--focus:#d9480f;
-  --sh:0 1px 2px rgba(24,20,12,.05),0 28px 56px -28px rgba(24,20,12,.2);--sh1:0 1px 2px rgba(24,20,12,.14),0 6px 14px -6px rgba(24,20,12,.22)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0d;--card:#161615;--ink:#efede7;--dim:#96928a;--line:#2b2a27;--line2:#3d3b37;--hover:#1f1f1d;--btn:#efede7;--btnink:#0e0e0d;--focus:#f0703a;
-  --sh:0 1px 2px rgba(0,0,0,.5),0 28px 56px -28px rgba(0,0,0,.7);--sh1:0 1px 2px rgba(0,0,0,.5),0 6px 14px -6px rgba(0,0,0,.6)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0e0d;--card:#161615;--ink:#efede7;--dim:#96928a;--line:#2b2a27;--line2:#3d3b37;--hover:#1f1f1d;--btn:#efede7;--btnink:#0e0e0d;--focus:#f0703a;
-  --sh:0 1px 2px rgba(0,0,0,.5),0 28px 56px -28px rgba(0,0,0,.7);--sh1:0 1px 2px rgba(0,0,0,.5),0 6px 14px -6px rgba(0,0,0,.6)}}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,min(5vw,8.2vh),68px)}
-h1 span{display:block}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.06;margin-bottom:14px}
-h1 .b,h2 span{color:var(--dim)}
-p{margin:0}
-a{color:inherit}
-button{font-family:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:28px;height:clamp(56px,8vh,68px)}
-.logo{font:600 21px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;text-decoration:none;margin-right:auto;padding:10px 0}
-.logo .mark{display:block;height:30px;width:auto}.logo .f{fill:var(--focus)}
-.links{display:flex;gap:26px}
-.links a{text-decoration:none;color:var(--dim);font-size:15px;padding:12px 0;transition:color .15s}
-.links a:hover{color:var(--ink)}
-.acts{display:flex;align-items:center;gap:10px}
-.btn.ico{width:44px;padding:0;color:var(--dim)}.btn.ico:hover{color:var(--ink)}
-.btn.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn.ico .sun,.btn.ico[data-to=light] .moon{display:none}.btn.ico[data-to=light] .sun{display:block}
-@media(min-width:1000px){nav .wrap{display:grid;grid-template-columns:1fr auto 1fr}.logo{justify-self:start}.acts{justify-self:end}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:7px;font:500 17px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .15s,box-shadow .15s}
-.btn:hover{background:var(--hover);border-color:var(--dim)}
-.btn:active{transform:translateY(1px)}
-.btn.pri{background:var(--btn);color:var(--btnink);border-color:var(--btn);box-shadow:var(--sh1)}
-.btn.pri:hover{background:var(--btn);border-color:var(--btn);transform:translateY(-1px)}
-.btn.pri:active{transform:none}
-.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
-.btn.cta{font-size:18px;min-height:52px;padding:0 30px}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
-.hero{text-align:center;padding:clamp(14px,3.4vh,40px) 0 clamp(18px,3.4vh,30px)}
-.hero .sub{font-size:clamp(16px,1.35vw,18px);color:var(--dim);max-width:42em;margin:clamp(12px,2vh,18px) auto 0;text-wrap:balance}
-.card{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--sh)}
-.top{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim);flex-wrap:wrap}
-select{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:6px;min-height:44px;padding:8px 2px;cursor:pointer;max-width:100%;flex:1 1 180px}
-select option{background:var(--card);color:var(--ink)}
-.pct{font-variant-numeric:tabular-nums;padding:0 8px;white-space:nowrap}
-.word{--fs:clamp(32px,min(5.4vw,8.4vh),60px);height:clamp(150px,27vh,224px);display:grid;place-items:center;position:relative;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-/* the reticle: two hairlines with a tick at the centre. The focus letter always lands on the ticks. */
-.ret{position:absolute;left:50%;top:50%;width:min(78%,540px);height:calc(var(--fs)*1.1 + 52px);transform:translate(-50%,-50%);border-block:1px solid var(--line);pointer-events:none}
-.ret::before,.ret::after{content:"";position:absolute;left:calc(50% - .5px);width:1px;height:9px;background:var(--dim)}
-.ret::before{top:0}.ret::after{bottom:0}
-.w{display:grid;grid-template-columns:1fr auto 1fr;width:100%;font:600 var(--fs)/1.1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;position:relative}
-.w .l{text-align:right;white-space:pre}.w .p{color:var(--focus)}.w .r{white-space:pre}
-.ctx{padding:0 20px 14px;text-align:center;color:var(--dim);font-size:15px;line-height:22px;height:36px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ctx b{color:var(--ink);font-weight:500}
-.track{height:3px;background:var(--line);cursor:pointer;position:relative}
-.track::before{content:"";position:absolute;inset:-10px 0}
-.track i{display:block;height:100%;width:0;background:var(--ink);transition:background-color .3s}
-.card.on .track i{background:var(--focus)}
-.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 16px}
-.tp{display:flex;align-items:center;gap:10px}
-.play{width:52px;height:48px;border-radius:7px;border:0;background:var(--btn);color:var(--btnink);cursor:pointer;display:grid;place-items:center;flex:none;position:relative;box-shadow:var(--sh1);transition:transform .15s}
-.play:hover{transform:translateY(-1px)}.play:active{transform:none}
-.play svg{width:18px;height:18px;fill:currentColor}
-.ico{width:44px;height:44px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none;transition:background-color .15s,border-color .15s}
-.ico:hover{background:var(--hover);border-color:var(--dim)}
-.ico svg{width:16px;height:16px;fill:currentColor}
-.speed{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:15px}
-.meta{text-align:right;color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-input[type=range]{flex:1;height:44px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;accent-color:var(--ink)}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line2);border-radius:1px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink);margin-top:-7px;transition:transform .15s}
-input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
-input[type=range]::-moz-range-track{height:2px;background:var(--line2);border-radius:1px}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 0 0 1px var(--ink)}
-output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6em;text-align:right}
-.panel{border-top:1px solid var(--line);padding:16px}
-.panel[hidden]{display:none}
-.panel label,.field label{display:block;font-size:15px;font-weight:500;margin-bottom:8px}
-textarea,input[type=text],input[type=number]{width:100%;font:16px/1.5 Inter,system-ui,sans-serif;padding:11px 12px;border-radius:7px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);transition:border-color .15s}
-textarea:hover,input[type=text]:hover,input[type=number]:hover{border-color:var(--dim)}
-textarea{min-height:130px;resize:vertical;display:block}
-.row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:15px;color:var(--dim)}
-.row .grow{flex:1 1 200px}
-.msg{font-size:15px;color:var(--dim);margin-top:8px;min-height:1.4em}
-.lf{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:40px;padding:0 14px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
-.chip:hover{background:var(--hover);border-color:var(--dim)}
-.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
-.list{margin-top:14px;border-top:1px solid var(--line);columns:2;column-gap:36px}
-.list:empty{display:none}
-.ch{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto auto;gap:12px;align-items:baseline;width:100%;min-height:48px;padding:13px 6px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:16px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;break-inside:avoid;transition:background-color .15s}
-.ch:hover{background:var(--hover)}
-.ch span{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ch .m{text-align:right;min-width:3.4em}
-.ch .rd{color:var(--focus)}.ch .rd.done{color:var(--dim)}
-#lMsg:empty{display:none}
-#pLib .fine{max-width:none}
-#pLib .lh{column-span:all;margin:18px 0 4px;font-size:13px;color:var(--dim)}
-.attr{max-width:720px;margin:10px auto 0;text-align:center;font-size:12px;color:var(--dim)}
-.attr a{color:inherit}
-.note{text-align:center;font-size:15px;color:var(--dim);margin-top:14px}
-section{padding:clamp(72px,9vw,120px) 0 0}
-.lead{color:var(--dim);font-size:19px;max-width:32em;margin-bottom:28px}
-/* time calculator */
-.calc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 64px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line);align-items:start}
-.field+.field{margin-top:20px}#time h2 span{display:block}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.nums div+div{border-left:1px solid var(--line);padding-left:20px}
-.nums span{display:block;color:var(--dim);font-size:15px;margin-bottom:10px}
-.nums b{display:block;font:600 clamp(40px,5.6vw,72px)/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nums b small{font:500 17px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--dim);margin-left:6px}
-.nums .save b{color:var(--focus)}
-.sum{margin-top:24px;font-size:19px;max-width:32em}
-.fine{margin-top:12px;color:var(--dim);font-size:15px;max-width:44em}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px;border-top:1px solid var(--line)}
-.steps div{padding-top:20px}
-.steps b{display:block;font:600 21px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
-.steps p{color:var(--dim)}
-.faq{border-top:1px solid var(--line);max-width:820px;margin-top:28px}
-details{border-bottom:1px solid var(--line)}
-summary{font:500 18px Inter,system-ui,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:44px;transition:color .15s}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--dim);font-weight:400;font-size:22px;line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--dim);margin:-4px 0 20px;max-width:40em}
-.end{text-align:center;padding-bottom:clamp(72px,9vw,120px)}
-.end p{color:var(--dim);font-size:15px;margin-top:14px}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:20px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
-footer .wrap span:first-child{margin-right:auto}
-footer a{text-decoration:none;display:inline-block;padding:11px 0;transition:color .15s}
-footer span a{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
-footer a:hover{color:var(--ink)}
-.soc{display:flex;gap:2px;margin-right:-12px}.soc:not(:has(a:not([href=""]))),.soc a[href=""]{display:none}
-.soc a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:7px}.soc svg{width:18px;height:18px;fill:currentColor}
-@media(max-width:560px){.soc{width:100%;margin:0 0 0 -13px}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(hover:none){.kbd{display:none}}
-@media(max-width:860px){.calc{grid-template-columns:1fr}.field{max-width:420px}}
-@media(max-width:760px){.links,.kbd{display:none}.steps{grid-template-columns:1fr;gap:4px}.list{columns:1}
-  .ctl{grid-template-columns:1fr;gap:2px;padding:12px 16px 10px}.tp{justify-content:center;order:-1}.meta{text-align:center;padding:2px 0 4px}}
-@media(max-width:560px){.top{padding:6px 10px 10px 14px}.pct{padding-right:2px}.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.top select{grid-column:1/3}.pct{text-align:right}.top .btn{padding:0 6px}.lf .chips:first-child{width:100%;flex-wrap:nowrap}.lf .chips:first-child .chip{flex:1 1 auto;padding:0 6px}
-  .nums{grid-template-columns:1fr 1fr;gap:24px 16px}.nums .save{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
-  .nums .save b{font-size:64px}.lead,.sum{font-size:18px}}
-@media(max-width:480px){.ctx{display:none}.word{height:clamp(140px,21vh,180px)}}
-@media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  h1 span,.hero .sub,.card,.note{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-  h1 .b{animation-delay:.08s}.hero .sub{animation-delay:.16s}.card{animation-delay:.24s}.note{animation-delay:.34s}
-  @keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 26%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
-  .play.hint::after{content:"";position:absolute;inset:0;border-radius:7px;animation:ring 2.6s ease-out 1.2s infinite}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.tm{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin-top:28px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.tm figure{flex:0 0 clamp(200px,24vw,260px);margin:0;scroll-snap-align:start}
-.phv{aspect-ratio:9/16;border-radius:7px;border:1px dashed var(--line2);background:var(--hover);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:14px}.phv svg{opacity:.6}
-.tm video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:7px;border:1px solid var(--line2);background:var(--hover)}
-.tm figcaption{margin-top:10px;font-size:15px}.tm figcaption span{display:block;color:var(--dim)}
-.tmnav{display:flex;gap:8px;margin-top:4px}.tmnav .btn{min-height:40px;padding:0 14px}
-@media(max-width:560px){.tmnav{display:none}}
-</style>
+<link rel="stylesheet" href="/home/home.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -295,12 +130,12 @@ footer a:hover{color:var(--ink)}
   <section id="faq">
     <h2>Questions</h2>
     <div class="faq">
-      <details><summary>Is it free?</summary><p>The reader on this page is free, with no signup. Sharp Lifetime is a one-time payment of ₹500 (MRP ₹999), with no subscription. It opens every book, lets you add your own PDFs and EPUBs, syncs your progress and streak, and makes unlimited flashcards.</p></details>
+      <details><summary>Is it free?</summary><p>The reader on this page is free, with no signup. It opens Physics Class 11 and any text or file of your own. Sharp Lifetime is a one-time payment of ₹500 (MRP ₹999), with no subscription. It opens every book, lets you add your own PDFs and EPUBs, syncs your progress and streak, and makes unlimited flashcards.</p></details>
       <details><summary>Do I need an account?</summary><p>Not for this page. Your place is saved in this browser. To keep your progress on every device, <a href="/app/">sign in</a> with your email. There is no password: we email you a one-time code.</p></details>
       <details><summary>Where does my text go?</summary><p>Nowhere. Pasted text and files are read on your device. A share link carries the text inside the link itself.</p></details>
       <details><summary>Will I understand as much at high speed?</summary><p>Not always. Comprehension drops if you go too fast, so raise the speed in small steps and slow down for hard passages. Sharp works best for revising material you have studied once. Read new derivations and diagrams normally first.</p></details>
-      <details><summary>Does it work on my phone?</summary><p>Yes, in any phone browser. There is no app to install.</p></details>
-      <details><summary>Can our institute use it?</summary><p>Yes. The reader on this page is free for any class. For Sharp Lifetime for a whole batch, write to getsharpapp@gmail.com about bulk licences.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes, in any phone browser. After you sign in, you can add Sharp to your home screen and read with no internet.</p></details>
+      <details><summary>Can our institute use it?</summary><p>Yes. The reader on this page is free for any class. To give a whole batch Sharp Lifetime, write to getsharpapp@gmail.com with the number of students. You get one code and one link, and each student opens it with their own email.</p></details>
     </div>
   </section>
 
@@ -311,7 +146,7 @@ footer a:hover{color:var(--ink)}
   </section>
 </main>
 
-<footer><div class="wrap"><span>Sharp, a <a href="https://finalleap.co">Final Leap</a> product</span><a href="/privacy/">Privacy</a><a href="mailto:getsharpapp@gmail.com">getsharpapp@gmail.com</a>
+<footer><div class="wrap"><span>Sharp, a <a href="https://finalleap.co">Final Leap</a> product</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms and refunds</a><a href="mailto:getsharpapp@gmail.com">getsharpapp@gmail.com</a>
 <!-- Social links: paste each profile URL between the quotes of href="". An icon stays hidden while its href is empty. -->
 <div class="soc">
   <a href="" target="_blank" rel="noopener" aria-label="Sharp on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
@@ -322,153 +157,8 @@ footer a:hover{color:var(--ink)}
 </div>
 </div></footer>
 
-<script>
-{
-const S=[
- {t:"Physics: Laws of motion",x:"A force is a push or a pull. When no net force acts on a body, it stays at rest or keeps moving in a straight line at the same speed. This is the first law of motion, and the tendency to resist a change in motion is called inertia. The second law says that the rate of change of momentum is proportional to the applied force. For a body of fixed mass, force equals mass times acceleration. The third law says that every action has an equal and opposite reaction. When you push a wall, the wall pushes back on you with the same force. These three laws explain why a cricket ball slows down, why a rocket rises and why you lean back when a bus starts suddenly."},
- {t:"Biology: The cell",x:"The cell is the basic unit of life. Every living thing is made of one or more cells. Cells without a true nucleus are called prokaryotic, and bacteria are the common example. Cells with a nucleus enclosed by a membrane are called eukaryotic, and they make up plants, animals and fungi. The cell membrane controls what enters and leaves the cell. Mitochondria release energy from food. Plant cells also have a cell wall and chloroplasts, which capture light for photosynthesis. Ribosomes build proteins, and the nucleus holds the genetic material that directs the work of the cell."},
- {t:"Polity: The Preamble",x:"The Preamble is the introduction to the Constitution of India. It states that the Constitution draws its authority from the people of India. It describes India as a sovereign, socialist, secular, democratic republic. It sets out justice, liberty, equality and fraternity as the aims the Constitution secures for every citizen. The words socialist and secular were added by the Forty Second Amendment in 1976. The Supreme Court has held that the Preamble is a part of the Constitution and can help explain its provisions."}
-];
-const $=id=>document.getElementById(id);
-const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let words=[],i=0,on=false,tm=null,key="s0",title=S[0].t,text=S[0].x;
-const W=$("w"),wpm=$("wpm"),pick=$("pick");
-let cum=[0];
-const LIBP="library/",SUB=["Physics","Chemistry","Biology","Maths"],got={};
-const OSB={up1:{u:"https://pressbooks.online.ucf.edu/osuniversityphysics",n:"University Physics Volume 1",y:2016,o:"openstax.org/details/books/university-physics-volume-1"},
- up2:{u:"https://pressbooks.online.ucf.edu/osuniversityphysics2",n:"University Physics Volume 2",y:2016,o:"cnx.org/contents/7a0f9770-1c44-4acd-9920-1cd9a99f2a1e@16.7"},
- che:{u:"https://pressbooks.openedmb.ca/chemistry2e2019",n:"Chemistry 2e",y:2019,o:"openstax.org/details/books/chemistry-2e"},
- bio:{u:"https://bccampusbiology.pressbooks.tru.ca",n:"Biology 2e",y:2018,o:"cnx.org/contents/8d50a0af-948b-4204-a71d-4826cba765b8@14.24"}};
-function osClean(html){const d=new DOMParser().parseFromString(html,"text/html");
-  d.querySelectorAll("figure,.bc-figure,.wp-caption,table,math,script,style,.textbox,.interactive,.summary,.multiple-choice,.critical-thinking,.free-response,.review-questions,.exercises,.problems,.conceptual-questions,.key-equations,.glossary,img,sup,sub,.footnote,.MathJax,mjx-container").forEach(e=>e.remove());
-  const out=[];d.querySelectorAll("h2,h3,h4,p,li").forEach(el=>{if(el.tagName!=="LI"&&el.closest("li"))return;let t=el.textContent.replace(/\s+/g," ");
-    t=t.replace(/\((?:see |as shown in |as in )?(?:Figure|Table|Example|Equation)[^)]*\)/g,"").replace(/\s+([,.;:])/g,"$1").trim();const h=/^H/.test(el.tagName);
-    if(!h&&t.split(" ").length<4)return;if(/[=<>^\\]|\b[a-z]\s*\/\s*[a-z]\b/.test(t))return;
-    if(h){if(/^(learning objectives|check your understanding|example|strategy|solution|significance|link to learning|interactive)/i.test(t))return;t=t.replace(/\.$/,"")+"."}
-    else t=(t.match(/[^.!?]+[.!?]+["”')]*|[^.!?]+$/g)||[t]).filter(x=>!/\b(Figure|Table|Example)\b/.test(x)).join(" ").trim();
-    if(t)out.push(t)});
-  let w=0;const keep=[];for(const t of out){const n=t.split(" ").length;if(w+n>2500&&w>400)break;keep.push(t);w+=n}
-  return keep.join(" ").replace(/\u2014/g,", ").replace(/\u2013/g," to ").replace(/\s+/g," ").trim()}
-async function osChap(id){const e=(await libIndex()).find(c=>c.id===id),b=e&&OSB[e.b];if(!b||!/^\d+$/.test(String(e.p)))throw new Error("os");
-  const c=await getJ(b.u+"/wp-json/pressbooks/v2/chapters/"+e.p),x=osClean(c&&c.content&&c.content.rendered||"");if(x.split(" ").length<100)throw new Error("empty");
-  return {t:(e.s+" "+e.c+": "+e.t).slice(0,80),x,a:"From "+b.n+" by OpenStax, Rice University ("+b.y+"), CC BY 4.0. Free at "+b.o+". Adapted by Sharp: figures, equations, tables and exercises removed.",l:String(c.link||"")}}
-const okId=s=>typeof s==="string"&&/^[a-z0-9-]{1,60}$/.test(s);
-let lib=null,libP=null,lf={s:"Physics",c:11},recent=[],mineT=null,curV="s0";
-try{const f=JSON.parse(LS.get("sharp-lib-f")||"null");if(f&&SUB.includes(f.s)&&(f.c===11||f.c===12))lf=f}catch(e){}
-try{const r=JSON.parse(LS.get("sharp-lib-recent")||"[]");if(Array.isArray(r))recent=r.filter(c=>c&&okId(c.id)&&typeof c.t==="string").slice(0,6)}catch(e){}
-const mult=w=>{let m=1;if(/[.!?]["')]?$/.test(w))m=2;else if(/[,;:]$/.test(w))m=1.5;if(w.length>8)m*=1.2;return m};
-const dur=ms=>{const s=ms/1000;return s<55?Math.max(1,Math.round(s/5)*5)+" sec":Math.round(s/60)+" min"};
-const rest=k=>(cum[words.length]-cum[k])*60000/ +wpm.value;
-function fit(n){W.style.fontSize="";if(n<10)return;const r=W.children[2];if(r.clientWidth>0&&r.scrollWidth>r.clientWidth)W.style.fontSize=(parseFloat(getComputedStyle(W).fontSize)*r.clientWidth/r.scrollWidth*.96)+"px"}
-const pv=n=>n<=1?0:n<=5?1:n<=9?2:n<=13?3:4;
-function ctx(k){let a=k,b=k;while(a>0&&k-a<6&&!/[.!?]$/.test(words[a-1]))a--;while(b<words.length-1&&b-k<6&&!/[.!?]$/.test(words[b]))b++;const e=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));return e(words.slice(a,k).join(" "))+" <b>"+e(words[k]||"")+"</b> "+e(words.slice(k+1,b+1).join(" "))}
-function show(k){const w=words[k]||"",p=pv(w.length);W.children[0].textContent=w.slice(0,p);W.children[1].textContent=w.charAt(p);W.children[2].textContent=w.slice(p+1);fit(w.length);$("ctx").innerHTML=ctx(k);$("left").textContent=k>=words.length-1?"End of text":dur(rest(k))+" left";const pc=words.length>1?Math.round(k/(words.length-1)*100):0;$("pct").textContent=pc+"%";$("trk").style.width=pc+"%"}
-function idle(){W.style.fontSize="";W.children[0].textContent="Press ";W.children[1].textContent="t";W.children[2].textContent="o play";$("ctx").innerHTML=ctx(0);$("left").textContent=words.length+" words, about "+dur(rest(0));$("pct").textContent="0%";$("trk").style.width="0"}
-function delay(w){return 60000/ +wpm.value*mult(w)}
-function tick(){if(!on)return;show(i);const d=delay(words[i]);if(i>=words.length-1){stop();return}i++;tm=setTimeout(tick,d)}
-function pico(p){$("pico").innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';$("play").setAttribute("aria-label",p?"Pause":"Play")}
-function save(){LS.set("sharp-pos-"+key,String(i))}
-function play(){if(!words.length)return;if(i>=words.length-1)i=0;on=true;pico(true);$("play").classList.remove("hint");$("reader").classList.add("on");tick()}
-function stop(){on=false;clearTimeout(tm);pico(false);$("reader").classList.remove("on");save()}
-function toggle(){on?stop():play()}
-function hashKey(s){let h=0;for(let k=0;k<s.length;k++)h=(h*31+s.charCodeAt(k))|0;return "t"+(h>>>0).toString(36)}
-function load(t,x,k){stop();{const A=$("attr"),g=got[k];A.hidden=!(g&&g.a);A.textContent="";if(g&&g.a){A.append(g.a+" ");if(/^https:\/\//.test(g.l)){const a=document.createElement("a");a.href=g.l;a.target="_blank";a.rel="noopener";a.textContent="Original section";A.append(a)}}}title=t;text=x;key=k;words=x.trim().split(/\s+/).filter(Boolean);cum=[0];for(let k=0;k<words.length;k++)cum.push(cum[k]+mult(words[k]));i=Math.min(+LS.get("sharp-pos-"+k)||0,Math.max(0,words.length-1));if(i>0)show(i);else idle();$("link").value="";$("pShare").hidden||makeLink()}
-function options(extra){if(extra!==undefined)mineT=extra;pick.textContent="";const add=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;pick.appendChild(o)};S.forEach((c,k)=>add("s"+k,c.t));if(mineT)add("mine",mineT);recent.forEach(c=>add("l:"+c.id,c.t));pick.value=curV}
-async function getJ(u){const r=await fetch(u);if(!r.ok)throw new Error("http");return r.json()}
-function libIndex(){return libP||(libP=getJ(LIBP+"index.json").then(d=>{if(!d||!Array.isArray(d.chapters))throw new Error("index");return lib=d.chapters.filter(c=>c&&okId(c.id))}).catch(e=>{libP=null;throw e}))}
-async function chap(id){if(!got[id]&&id.startsWith("os-")){got[id]=await osChap(id)}if(!got[id]){const d=await getJ(LIBP+id+".json");if(!d||typeof d.x!=="string"||!d.x.trim())throw new Error("empty");got[id]={t:((d.s&&d.c?d.s+" "+d.c+": ":"")+(d.t||"Chapter")).slice(0,80),x:d.x}}return got[id]}
-function readLib(id,c){recent=[{id,t:c.t},...recent.filter(r=>r.id!==id)].slice(0,6);LS.set("sharp-lib-recent",JSON.stringify(recent));LS.set("sharp-last",id);curV="l:"+id;options();load(c.t,c.x,id)}
-function renderLib(){document.querySelectorAll("#pLib .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s?b.dataset.s===lf.s:+b.dataset.c===lf.c)));if(!lib)return;
-  const L=$("lList"),rows=lib.filter(c=>c.s===lf.s&&+c.c===lf.c).sort((a,b)=>a.n-b.n),sp=(cl,t)=>{const e=document.createElement("span");if(cl)e.className=cl;e.textContent=t;return e};L.textContent="";
-  $("lMsg").textContent=rows.length?"":"No "+lf.s+" chapters for class "+lf.c+" yet. Paste text opens your own.";
-  rows.sort((a,b)=>(a.k==="os")-(b.k==="os")||a.n-b.n);let hd=false;
-  rows.forEach(c=>{if(c.k==="os"&&!hd){hd=true;const h=document.createElement("p");h.className="lh";h.textContent="Further reading from OpenStax";L.appendChild(h)}const b=document.createElement("button");b.type="button";b.className="ch";b.dataset.id=c.id;const pos=+LS.get("sharp-pos-"+c.id)||0,pc=c.w>1?Math.round(pos/(c.w-1)*100):0;
-    b.append(sp("",c.n),document.createTextNode(c.t),sp("rd"+(pc>=97?" done":""),pos>0?(pc>=97?"Read":Math.max(1,pc)+"% read"):""),sp("m",Math.max(1,Math.round(c.w*1.3/ +wpm.value))+" min"));L.appendChild(b)})}
-async function openLib(){save();renderLib();const m=$("lMsg");if(!lib){m.textContent="Loading chapters...";try{await libIndex()}catch(e){m.textContent="Could not load the library. Check your connection and try again.";return}}renderLib();$("pLib").scrollIntoView({block:"nearest"})}
-pick.addEventListener("change",()=>{const v=pick.value;
-  if(v.startsWith("l:")){const id=v.slice(2);chap(id).then(c=>{if(pick.value===v)readLib(id,c)}).catch(()=>{pick.value=curV;$("left").textContent="Could not open that chapter."});return}
-  curV=v;LS.set("sharp-last","");if(v==="mine"){let m=null;try{m=JSON.parse(LS.get("sharp-mine")||"null")}catch(e){}if(m&&m.x)load(m.t,m.x,hashKey(m.x));return}
-  const s=S[+v.slice(1)];load(s.t,s.x,v)});
-function readMine(t,x){LS.set("sharp-mine",JSON.stringify({t,x}));LS.set("sharp-last","");curV="mine";options(t);load(t,x,hashKey(x))}
-$("play").addEventListener("click",toggle);
-$("word").addEventListener("click",toggle);
-$("back").addEventListener("click",()=>{i=Math.max(0,i-10);show(i);save()});
-$("fwd").addEventListener("click",()=>{i=Math.min(words.length-1,i+10);show(i);save()});
-$("track").addEventListener("click",e=>{const r=e.currentTarget.getBoundingClientRect();i=Math.round((e.clientX-r.left)/r.width*(words.length-1));show(i);save()});
-wpm.addEventListener("input",()=>{$("wpmv").textContent=wpm.value+" wpm";LS.set("sharp-wpm",wpm.value);if(!on&&i===0)idle();else if(!on)show(i);if(!$("pLib").hidden)renderLib()});
-const PN=[["pPaste","bPaste"],["pShare","bShare"],["pLib","bLib"]];
-function panel(id,btn){const open=id?$(id).hidden:false;PN.forEach(([p,b])=>{$(p).hidden=true;$(b).setAttribute("aria-expanded","false")});if(open){$(id).hidden=false;$(btn).setAttribute("aria-expanded","true")}return open}
-$("bLib").addEventListener("click",()=>{if(panel("pLib","bLib"))openLib()});
-$("navLib").addEventListener("click",()=>{if($("pLib").hidden){panel("pLib","bLib");openLib()}});
-$("pLib").addEventListener("click",async e=>{const f=e.target.closest(".chip");if(f){if(f.dataset.s)lf.s=f.dataset.s;else lf.c=+f.dataset.c;LS.set("sharp-lib-f",JSON.stringify(lf));renderLib();return}
-  const b=e.target.closest(".ch");if(!b||b.dataset.busy)return;const id=b.dataset.id,m=b.lastChild,old=m.textContent;b.dataset.busy="1";m.textContent="Opening...";
-  try{const c=await chap(id);readLib(id,c);panel();$("reader").scrollIntoView()}catch(err){delete b.dataset.busy;m.textContent=old;$("lMsg").textContent="Could not open that chapter. Try again."}});
-$("bPaste").addEventListener("click",()=>{if(panel("pPaste","bPaste"))$("mine").focus()});
-$("bShare").addEventListener("click",()=>{if(panel("pShare","bShare"))makeLink()});
-$("go").addEventListener("click",()=>{const v=$("mine").value.trim();if(!v){$("mine").focus();return}const first=v.split(/\s+/).slice(0,5).join(" ");if(ftitle&&v===fx)readMine(ftitle,v);else readMine(first.length>40?first.slice(0,40)+"...":first+"...",v);panel("pPaste","bPaste");play()});
-let pdfReady=null;
-function loadPdfJs(){return pdfReady||(pdfReady=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok(window.pdfjsLib)};s.onerror=()=>{pdfReady=null;no(new Error("load"))};document.head.appendChild(s)}))}
-async function unzip(buf){const d=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder();let e=-1;for(let k=buf.byteLength-22;k>=Math.max(0,buf.byteLength-65557);k--)if(d.getUint32(k,true)===0x06054b50){e=k;break}if(e<0)throw new Error("zip");
-  const n=d.getUint16(e+10,true),files={};let o=d.getUint32(e+16,true);
-  for(let k=0;k<n;k++){if(d.getUint32(o,true)!==0x02014b50)break;const meth=d.getUint16(o+10,true),cs=d.getUint32(o+20,true),nl=d.getUint16(o+28,true),xl=d.getUint16(o+30,true),cl=d.getUint16(o+32,true),lo=d.getUint32(o+42,true);files[dec.decode(u8.subarray(o+46,o+46+nl))]={meth,cs,lo};o+=46+nl+xl+cl}
-  return async name=>{const f=files[name];if(!f)return null;const s=f.lo+30+d.getUint16(f.lo+26,true)+d.getUint16(f.lo+28,true),raw=u8.subarray(s,s+f.cs);if(f.meth===0)return dec.decode(raw);if(f.meth!==8)throw new Error("method");
-    const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return dec.decode(await new Response(st).arrayBuffer())}}
-function xml(s,html){const p=new DOMParser();let doc=p.parseFromString(s,html?"application/xhtml+xml":"application/xml");if(doc.querySelector("parsererror"))doc=p.parseFromString(s,"text/html");return doc}
-async function readEpub(buf,m){if(!window.DecompressionStream)throw new Error("old");const get=await unzip(buf);const con=await get("META-INF/container.xml");if(!con)throw new Error("epub");
-  const opfPath=xml(con).querySelector("rootfile").getAttribute("full-path"),opf=xml(await get(opfPath)),at=(h,b)=>decodeURIComponent(new URL(h,"http://e/"+b).pathname.slice(1));
-  const man={};opf.querySelectorAll("manifest > item").forEach(it=>man[it.getAttribute("id")]=it);const t=(opf.getElementsByTagNameNS("*","title")[0]||{}).textContent||"";
-  const spine=[...opf.querySelectorAll("spine > itemref")].filter(r=>r.getAttribute("linear")!=="no").map(r=>man[r.getAttribute("idref")]).filter(Boolean);let x="";
-  for(let k=0;k<spine.length;k++){m.textContent="Reading EPUB... part "+(k+1)+" of "+spine.length;const s=await get(at(spine[k].getAttribute("href"),opfPath));if(!s)continue;const doc=xml(s,true),b=doc.body||doc.documentElement;if(!b)continue;
-    b.querySelectorAll("script,style").forEach(el=>el.remove());b.querySelectorAll("p,div,br,li,tr,td,th,h1,h2,h3,h4,h5,h6,section,blockquote,dt,dd,figcaption").forEach(el=>el.append(" "));x+=b.textContent+"\n"}
-  return {t:t.trim(),x}}
-let ftitle=null,fx=null;
-$("file").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const m=$("fmsg");try{
-  let x="",t=f.name.replace(/\.[^.]+$/,"");if(/\.epub$/i.test(f.name)||f.type==="application/epub+zip"){m.textContent="Reading EPUB...";const r=await readEpub(await f.arrayBuffer(),m);x=r.x;if(r.t)t=r.t}else if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){m.textContent="Reading PDF...";const lib=await loadPdfJs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;for(let p=1;p<=doc.numPages;p++){const c=await(await doc.getPage(p)).getTextContent();x+=c.items.map(it=>it.str).join(" ")+"\n";m.textContent="Reading PDF... page "+p+" of "+doc.numPages}}else x=await f.text();
-  x=x.replace(/\s+/g," ").trim();if(!x){m.textContent="No text found. Scanned PDFs have no text to read.";return}
-  $("mine").value=x;ftitle=t.slice(0,80);fx=x;m.textContent=f.name+": "+x.split(" ").length+" words. Press Read this.";
-}catch(err){m.textContent=err.message==="old"?"This browser cannot open EPUB files. Update it, or paste the text.":"Could not open that file. Try a .txt file or paste the text."}});
-function b64u(bytes){let s="";for(let k=0;k<bytes.length;k++)s+=String.fromCharCode(bytes[k]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function unb64u(s){const b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0))}
-async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));if(!window.CompressionStream)return "u"+b64u(raw);const st=new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"));return "z"+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}
-async function unpack(s){const kind=s[0],bytes=unb64u(s.slice(1));let raw=bytes;if(kind==="z"){const st=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));raw=new Uint8Array(await new Response(st).arrayBuffer())}return JSON.parse(new TextDecoder().decode(raw))}
-async function makeLink(){const base=location.origin&&location.origin!=="null"?location.origin+location.pathname:"https://getsharpapp.com/";if(got[key]){$("link").value=base+"#c="+key+"&w="+wpm.value;$("smsg").textContent="Anyone with the link opens this chapter at your speed.";return}const code=await pack({t:title,x:text,w:+wpm.value});$("link").value=base+"#r="+code;$("smsg").textContent=code.length>6000?"This link is long. Most chat apps still open it, but shorter passages share best.":"Anyone with the link opens this text at your speed. The text travels inside the link, so nothing is stored on a server."}
-$("copy").addEventListener("click",async()=>{const l=$("link");try{await navigator.clipboard.writeText(l.value);$("copy").textContent="Copied"}catch(e){l.select();$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy link",1800)});
-$("tryShare").addEventListener("click",()=>{if($("pPaste").hidden)panel("pPaste","bPaste")});
-document.addEventListener("keydown",e=>{if(/^(TEXTAREA|INPUT|SELECT|BUTTON|SUMMARY|A)$/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();toggle()}else if(e.code==="ArrowLeft"){i=Math.max(0,i-10);show(i)}else if(e.code==="ArrowRight"){i=Math.min(words.length-1,i+10);show(i)}});
-addEventListener("pagehide",save);
-const cw=$("cWords"),cs=$("cWpm");
-function calc(){const n=Math.min(500000,Math.max(0,Math.round(+cw.value)||0)),s=+cs.value,a=n/238,b=n/s,d=a<100?1:0,r=v=>+v.toFixed(d),A=r(a),B=r(b);
-  $("cA").textContent=A;$("cB").textContent=B;$("cD").textContent=r(A-B);$("cWpmv").textContent=s+" wpm";$("cBl").textContent="At "+s+" wpm";
-  $("cSum").textContent="That is "+(A?Math.round((A-B)/A*100):0)+"% less time on each pass through the chapter.";$("cSet").textContent="Set the reader to "+s+" wpm"}
-cw.addEventListener("input",calc);cs.addEventListener("input",calc);calc();
-$("cSet").addEventListener("click",()=>{wpm.value=cs.value;wpm.dispatchEvent(new Event("input"));$("reader").scrollIntoView()});
-const root=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");
-const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":mq.matches;
-const label=()=>{const b=$("theme"),to=isDark()?"light":"dark";b.dataset.to=to;b.title="Switch to "+to+" mode";b.setAttribute("aria-label",b.title)};
-$("theme").addEventListener("click",()=>{root.dataset.theme=isDark()?"light":"dark";LS.set("sharp-theme",root.dataset.theme);label()});
-mq.addEventListener&&mq.addEventListener("change",label);label();
-const sw=+LS.get("sharp-wpm");if(sw>=100&&sw<=700){wpm.value=sw;$("wpmv").textContent=sw+" wpm"}
-let mine=null;try{mine=JSON.parse(LS.get("sharp-mine")||"null")}catch(e){}
-options(mine&&mine.t);
-async function boot(){
-  const h=location.hash;
-  if(h.startsWith("#r=")){try{const o=await unpack(h.slice(3));if(o&&typeof o.x==="string"&&o.x.trim()){if(o.w>=100&&o.w<=700){wpm.value=o.w;$("wpmv").textContent=o.w+" wpm"}readMine(String(o.t||"Shared text").slice(0,80),o.x);history.replaceState(null,"",location.pathname+"#reader");$("reader").scrollIntoView();return}}catch(e){}}
-  if(mine&&mine.x){$("mine").value=mine.x;curV=pick.value="mine";load(mine.t,mine.x,hashKey(mine.x))}else load(S[0].t,S[0].x,"s0");
-  const c=h.match(/^#c=([a-z0-9-]{1,60})(?:&w=(\d+))?$/),last=c?c[1]:LS.get("sharp-last"),k0=key;
-  if(okId(last)){try{const d=await chap(last);if(on||key!==k0)return;if(c){const w=+c[2];if(w>=100&&w<=700){wpm.value=w;$("wpmv").textContent=w+" wpm"}}readLib(last,d);if(c){history.replaceState(null,"",location.pathname+"#reader");$("reader").scrollIntoView()}}catch(e){}}
-}
-boot();
-}
-</script>
-<script>
-fetch("/testimonials/index.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(L=>{
-  L=(Array.isArray(L)?L:[]).filter(v=>v&&v.src);if(!L.length)return;const ask=document.getElementById("tmAsk");if(ask)ask.hidden=true;
-  const e=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const tm=document.getElementById("tm");
-  tm.innerHTML=L.map(v=>'<figure><video src="'+e(v.src)+'"'+(v.poster?' poster="'+e(v.poster)+'"':"")+' controls playsinline preload="none"></video><figcaption>'+e(v.name)+(v.role?'<span>'+e(v.role)+'</span>':"")+'</figcaption></figure>').join("");
-  tm.addEventListener("play",ev=>tm.querySelectorAll("video").forEach(x=>{if(x!==ev.target)x.pause()}),true);
-  document.querySelectorAll(".tmnav button").forEach(b=>b.onclick=()=>tm.scrollBy({left:+b.dataset.d*tm.clientWidth*.8,behavior:"smooth"}));
-  }).catch(()=>{});
-</script>
+<script src="/app/config.js"></script>
+<script src="/home/home.js" type="module"></script>
+<script src="/home/voices.js" type="module"></script>
 </body>
 </html>

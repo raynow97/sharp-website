@@ -5,7 +5,7 @@ The app is at `/app/`. If `app/config.js` has no Supabase URL, the app runs in l
 ## 1. Supabase (free plan)
 
 1. Create a project named `sharp` on the free plan. Region: Mumbai (`ap-south-1`).
-2. Open the SQL editor. Run `supabase/schema.sql`. (Done 2026-12-09 for project `qqmtwvjyvylodtyrsfmq`, together with the functions.)
+2. Open the SQL editor. Run `supabase/schema.sql`. (Done 2026-12-09 for project `qqmtwvjyvylodtyrsfmq`, together with the functions.) Then run each file in `supabase/migrations/`, oldest first.
 3. Open **Authentication > Sign In / Providers > Email**. Turn on Email. Turn off "Confirm email" if it blocks the code flow.
 4. Open **Authentication > Emails**. In both the **Confirm signup** and **Magic Link** templates, put the code in the body, for example: `Your Sharp code is {{ .Token }}`. New users get Confirm signup and returning users get Magic Link. The app asks for the code, not a link. Set `OTP_LEN` in app/config.js to match **Sign In / Providers > Email > Email OTP length** (now 8).
 5. Open **Authentication > URL Configuration**. Set Site URL to `https://www.getsharpapp.com/app/`.
@@ -37,6 +37,26 @@ Never put the Razorpay key secret or the service role key in `app/config.js`. Th
 
 `FREE` in `app/config.js` sets what a free account can open. The server is the only writer of `profiles.plan`. Users cannot set it themselves.
 
-## 5. Mobile apps
+`HOMEPAGE_LIMIT` sets what the homepage opens with no account. `true`: only the books in `FREE`. `false`: every chapter. A chapter link that a teacher shares always opens.
+
+These limits run in the browser, and the chapter files are public. They stop normal use, not a person who can read code.
+
+## 5. Institute codes
+
+One code opens Lifetime for a fixed number of students. Run `supabase/migrations/20261222_licences.sql` once. Then use the SQL editor:
+
+```sql
+select create_licence('ABC Classes', 100);                 -- returns the code
+select create_licence('ABC Classes', 100, '2027-06-30');   -- last day to use the code
+update licences set seats = 150 where code = 'ABCD-EFGH-JK';
+select * from licence_usage();                             -- seats used by each institute
+select revoke_licence('ABCD-EFGH-JK');                     -- takes the access back
+```
+
+Send the institute this link: `https://www.getsharpapp.com/app/#join/ABCD-EFGH-JK`. The student opens it, signs in and presses **Use code**.
+
+Codes work on the website only. Apple does not allow codes that open content inside an app. After a student uses the code on the web, the phone app opens every book for the same email.
+
+## 6. Mobile apps
 
 The iOS and Android apps show no buy button and no link to buy. Users buy on the website and then sign in on the app. This follows the store rules for "multiplatform services".
