@@ -184,7 +184,7 @@ export function deckView(id) {
       return;
     }
     if (cardsFull()) {
-      goUnlock();
+      goUnlock(`Your plan keeps ${FREE.cards} flashcards. Delete some to add more.`);
       return;
     }
     if (!q.includes(BLANK)) {

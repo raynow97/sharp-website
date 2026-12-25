@@ -729,8 +729,8 @@ s {
   gap: 6px;
 }
 .week__dot {
-  width: 100%;
-  max-width: 28px;
+  flex: none;
+  width: min(100%, 28px);
   aspect-ratio: 1;
   border-radius: 50%;
   border: 1px solid var(--line2);
@@ -739,8 +739,8 @@ s {
   justify-content: center;
 }
 .week__dot .ic {
-  width: 14px;
-  height: 14px;
+  width: 56%;
+  height: 56%;
   stroke-width: 1.5;
 }
 .is-done .week__dot {
@@ -1369,6 +1369,27 @@ select {
   .grid-home .continue {
     grid-column: 1/-1;
   }
+  .grid-home > a.card {
+    padding: var(--s4);
+  }
+}
+@media (max-width: 374px) {
+  .grid-home .streak__num .ic {
+    display: none;
+  }
+  .grid-home .streak__num .num,
+  .grid-home .due__num .num {
+    font-size: 32px;
+  }
+  .grid-home .btn {
+    padding: 0 var(--s2);
+  }
+  .grid-home .card__head {
+    gap: var(--s1);
+  }
+  .grid-home .card__head .label {
+    letter-spacing: 0;
+  }
 }
 .head {
   display: flex;
@@ -1735,6 +1756,45 @@ textarea.field__ta {
 @media (hover: hover) {
   .reader__page span:hover {
     color: var(--ink);
+  }
+}
+@media (max-width: 374px) {
+  .reader .stepper__val {
+    min-width: 64px;
+  }
+  .reader .playbtn {
+    width: 56px;
+    height: 56px;
+  }
+}
+/* a phone on its side: keep every control on the screen */
+@media (max-height: 480px) {
+  .reader__stage,
+  .reader__foot {
+    gap: var(--s2);
+  }
+  .reader__foot {
+    padding-bottom: 0;
+  }
+  .reader .rsvp {
+    font-size: calc(48px * var(--word-scale, 1));
+    padding: 16px 0;
+  }
+  .reader__ctx {
+    min-height: 0;
+  }
+  .reader .track {
+    padding: 6px 0;
+  }
+  .reader .playbtn {
+    width: 48px;
+    height: 48px;
+  }
+  .auth__hero {
+    height: 80px;
+  }
+  .study__card {
+    min-height: 200px;
   }
 }
 /* flashcard from a line */

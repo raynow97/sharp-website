@@ -1,4 +1,5 @@
 /* Turns the line on screen into a flashcard: the reader taps the words to hide. */
+import { FREE } from "../config.js";
 import { addCard, cardsFull } from "../flashcards.js";
 import { BLANK } from "../facts.js";
 import { player } from "../player.js";
@@ -10,7 +11,7 @@ const MAX_WORDS = 45; // a card must stay short enough to read at a glance
 
 export function lineCard(book, ch) {
   if (cardsFull()) {
-    goUnlock();
+    goUnlock(`Your plan keeps ${FREE.cards} flashcards. Delete some to add more.`);
     return;
   }
   const { words, shown } = player;

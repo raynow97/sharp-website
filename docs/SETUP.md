@@ -59,4 +59,4 @@ Codes work on the website only. Apple does not allow codes that open content ins
 
 ## 6. Mobile apps
 
-The iOS and Android apps show no buy button and no link to buy. Users buy on the website and then sign in on the app. This follows the store rules for "multiplatform services".
+The iOS and Android apps show no buy button and no link to buy. Google allows this. Apple allows a plan bought on the web to open in the app only if the app sells it too, so add an Apple in-app purchase before Lifetime goes on sale. See mobile/STORE.md.

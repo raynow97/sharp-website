@@ -13,9 +13,30 @@ Needs Node 24 or newer, Xcode (iOS) and Android Studio (Android).
 
 After any change in those folders, run `npm run sync`.
 
+## Build for the stores
+
+Raise the number for every upload: `versionCode` in `android/app/build.gradle`, `CURRENT_PROJECT_VERSION` in the Xcode project.
+
+**Android.** Make the upload key once, and keep a copy of the file and its password in a safe place:
+
+```
+keytool -genkeypair -v -keystore ~/sharp-keys/upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Put `storeFile` (full path), `storePassword`, `keyAlias` and `keyPassword` in `android/keystore.properties`. Git ignores that file. Then:
+
+```
+npm run sync
+cd android && ./gradlew bundleRelease
+```
+
+The result is `android/app/build/outputs/bundle/release/app-release.aab`.
+
+**iPhone and iPad.** Run `npm run sync`. In Xcode, choose Any iOS Device, then Product > Archive.
+
 ## Notes
 
 - App id: `com.getsharpapp.sharp`. If you reserved another id in App Store Connect or Play Console, change it in `capacitor.config.json` before the first upload.
 - Icons and splash screens come from `assets/` (`npx @capacitor/assets generate`).
-- The apps have no buy button and no link to buy. Users buy on the website. This follows the App Store "multiplatform services" rule.
+- The apps have no buy button and no link to buy. Read "Before you submit" in STORE.md before Lifetime goes on sale: Apple then needs an in-app purchase.
 - The app needs `app/config.js` filled in (Supabase keys) before release.

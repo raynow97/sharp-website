@@ -60,9 +60,10 @@ export function toast(t) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (e.hidden = true), 2800);
 }
-export function goUnlock() {
+/** Sends the reader to the paywall. The phone apps have none, so they say which limit was reached. */
+export function goUnlock(limit = "This book is not in your plan.") {
   if (NATIVE) {
-    toast("This book is part of Sharp Lifetime.");
+    toast(limit);
     return;
   }
   location.hash = "#unlock";

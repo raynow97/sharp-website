@@ -42,7 +42,9 @@ if (NATIVE) {
     nativePlugins.App &&
       nativePlugins.App.addListener("backButton", () => {
         const h = location.hash;
-        if (!h || h === "#home" || h === "#signin") {
+        if (document.querySelector("#layer .dialog")) {
+          document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); // closes the dialog only
+        } else if (!h || h === "#home" || h === "#signin") {
           nativePlugins.App.exitApp();
         } else {
           history.back();

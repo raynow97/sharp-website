@@ -19,7 +19,13 @@ test("the files copied into the phone app start, and the app shows no way to pay
     await context.close();
     site.close();
   });
-  await context.addInitScript(() => (window.Capacitor = { isNativePlatform: () => true, Plugins: {} }));
+  await context.addInitScript(() => {
+    const App = {
+      addListener: (name, fn) => (window[`on${name}`] = fn),
+      exitApp: () => (window.left = true),
+    };
+    window.Capacitor = { isNativePlatform: () => true, Plugins: { App } };
+  });
   await page.goto(site.url);
   await signIn(page, "asha@test.in");
   await go(page, "#read/phy-11-01", "#rplay");
@@ -28,5 +34,26 @@ test("the files copied into the phone app start, and the app shows no way to pay
   await page.evaluate(() => (location.hash = "#unlock"));
   await page.waitForFunction(() => location.hash === "#account");
   assert.equal(await page.locator("#codeform").count(), 0);
+  assert.equal(await page.locator("#restore").count(), 0);
+  assert.match(await page.locator("a[href*='/privacy/']").getAttribute("href"), /#in-app$/);
+
+  // A locked chapter answers every tap, not only the first.
+  await go(page, "#book/che-12", ".bookhead");
+  for (let k = 0; k < 2; k++) {
+    await page.locator(".list__item").first().click();
+    await page.waitForSelector("#toast:visible");
+    await page.waitForFunction(() => location.hash === "#book/che-12");
+    await page.evaluate(() => (document.querySelector("#toast").hidden = true));
+  }
+
+  // Android's back button closes a dialog first, and leaves the app only from the home screen.
+  await go(page, "#account", "#del");
+  await page.click("#del");
+  await page.evaluate(() => window.onbackButton());
+  assert.equal(await page.locator("#layer .dialog").count(), 0);
+  assert.equal(await page.evaluate(() => location.hash), "#account");
+  await go(page, "#home", ".grid-home");
+  await page.evaluate(() => window.onbackButton());
+  assert.equal(await page.evaluate(() => window.left), true);
   assert.deepEqual(errors, []);
 });

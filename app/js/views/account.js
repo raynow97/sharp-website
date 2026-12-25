@@ -55,9 +55,13 @@ export function accountView() {
                 !paid && !NATIVE
                   ? html`<a class="btn btn--primary btn--block" href="#unlock">Unlock lifetime</a>`
                   : ""
-              }<button class="btn btn--ghost btn--block" id="restore">
-                ${icon("restore")}Restore purchase</button
-              ><button class="btn btn--ghost btn--block" id="signout">${icon("out")}Sign out</button>
+              }${
+                NATIVE
+                  ? ""
+                  : html`<button class="btn btn--ghost btn--block" id="restore">
+                      ${icon("restore")}Restore purchase
+                    </button>`
+              }<button class="btn btn--ghost btn--block" id="signout">${icon("out")}Sign out</button>
               <div class="danger">
                 <button class="textlink textlink--quiet" id="del">Delete account</button>
                 <p class="sub sub--sm">Permanent. Removes your profile, progress and flashcards.</p>
@@ -81,7 +85,8 @@ export function accountView() {
   if (!ONLINE) {
     return;
   }
-  $("restore").onclick = async () => {
+  const restore = $("restore") || {}; // the phone apps sell nothing, so they have nothing to restore
+  restore.onclick = async () => {
     try {
       await client.functions.invoke("pay", { body: { action: "restore" } });
     } catch (e) {
