@@ -9,5 +9,6 @@ export const LIBRARY_URL = config.LIB || (NATIVE ? "library/" : "../library/");
 export const ONLINE = !!(config.SUPABASE_URL && config.SUPABASE_ANON_KEY);
 export const FREE = config.FREE || { books: ["phy-11"], uploads: 1, cards: 30 };
 
-/** Address of a page on the website. The phone apps do not carry these pages, so they open the live site. */
-export const sitePage = (name) => (NATIVE ? `${config.SITE || ""}/${name}/` : `../${name}/`);
+/** Address of a page on the website. The phone apps do not carry these pages, so they open the live site,
+    where #in-app hides the menu: the stores do not allow a path from the app to our checkout. */
+export const sitePage = (name) => (NATIVE ? `${config.SITE || ""}/${name}/#in-app` : `../${name}/`);

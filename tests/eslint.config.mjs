@@ -1,5 +1,5 @@
 const browser =
-  "window document location history navigator localStorage sessionStorage indexedDB console fetch URL Blob Response DOMParser TextDecoder TextEncoder CompressionStream DecompressionStream setTimeout clearTimeout setInterval clearInterval matchMedia performance MutationObserver structuredClone Event btoa atob addEventListener caches self process getComputedStyle innerWidth Buffer";
+  "window document location history navigator localStorage sessionStorage indexedDB console fetch URL Blob Response DOMParser TextDecoder TextEncoder CompressionStream DecompressionStream setTimeout clearTimeout setInterval clearInterval matchMedia performance MutationObserver structuredClone Event KeyboardEvent AbortSignal btoa atob addEventListener caches self process getComputedStyle innerWidth Buffer";
 export default [
   { ignores: ["**/node_modules/**", "**/vendor/**", "**/library/**", "**/mobile/**", "**/supabase/**"] },
   {

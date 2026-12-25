@@ -93,7 +93,7 @@ export async function uploadChapter(id, k) {
 /** Saves a file to the library and opens it. Returns an error message, or "" when done. */
 export async function addUpload(title, sections) {
   if (!isPaid() && state.uploads.length >= FREE.uploads) {
-    goUnlock();
+    goUnlock(`Your plan keeps ${FREE.uploads} upload. Remove it to add another.`);
     return "";
   }
   const id = randomId();

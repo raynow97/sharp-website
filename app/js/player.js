@@ -193,7 +193,7 @@ async function keepAwake(on) {
   }
 }
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && player.on) {
-    keepAwake(true); // the browser drops the lock when the page is hidden
+  if (document.hidden) {
+    stop(); // a call or another app: wait here instead of running on unseen
   }
 });

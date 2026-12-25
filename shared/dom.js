@@ -11,7 +11,7 @@ export const esc = (s) =>
 export const html = (strings, ...values) => String.raw({ raw: strings.map((s) => s) }, ...values);
 
 export async function getJson(url) {
-  const r = await fetch(url);
+  const r = await fetch(url, { signal: AbortSignal.timeout(15000) }); // a dead connection must not hang the screen
   if (!r.ok) {
     throw new Error(`http ${r.status}`);
   }

@@ -345,3 +345,42 @@ test("with no internet the installed app opens the account and its chapters", as
   await page.waitForFunction(() => document.querySelector("#rleft").textContent);
   assert.deepEqual(errors, []);
 });
+
+test("the home cards hold long numbers on a narrow phone", async (t) => {
+  const setup = () => {
+    const days = Array.from({ length: 112 }, (_, k) => {
+      const d = new Date();
+      d.setDate(d.getDate() - k);
+      const day = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, "0"));
+      return { user_id: "uid-asha", day: day.join("-"), secs: 780, words: 3000, cards: 0 };
+    });
+    localStorage.setItem("stub-db", JSON.stringify({ profiles: [], progress: [], days, cards: [] }));
+  };
+  for (const width of [320, 360]) {
+    const page = await app(t, { setup, viewport: { width, height: 740 } });
+    await page.waitForFunction(() => document.querySelector(".streak__num .num").textContent === "112");
+    const over = await page.evaluate(() =>
+      [...document.querySelectorAll(".grid-home .label, .grid-home .num, .grid-home .streak__unit")]
+        .filter((el) => {
+          const text = document.createRange();
+          text.selectNodeContents(el);
+          const card = el.closest(".card").getBoundingClientRect();
+          return text.getBoundingClientRect().right > card.right - 12;
+        })
+        .map((el) => el.textContent),
+    );
+    assert.deepEqual(over, [], `${width}px`);
+  }
+});
+
+test("reading waits when the app goes to the background", async (t) => {
+  const page = await app(t);
+  await go(page, "#read/phy-11-01", "#rplay");
+  await page.waitForFunction(() => document.querySelector("#rleft").textContent);
+  await page.click("#rplay");
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", { get: () => true });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  assert.equal(await page.getAttribute("#rplay", "aria-label"), "Play");
+});

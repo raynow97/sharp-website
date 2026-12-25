@@ -6,9 +6,7 @@
 <title>Sharp privacy policy</title>
 <meta name="description" content="What Sharp collects, why, where it is kept, and how to delete it.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vendor/fonts.css">
 <style>
 :root{color-scheme:light dark;--bg:#f1efea;--ink:#151514;--dim:#6b675f;--line:#dcd9d1;--focus:#d9480f}
 @media(prefers-color-scheme:dark){:root{--bg:#0e0e0d;--ink:#efede7;--dim:#96928a;--line:#2b2a27;--focus:#f0703a}}
@@ -24,6 +22,8 @@ h2{font-weight:400;font-size:19px;letter-spacing:-.02em;margin:40px 0 8px;paddin
 p,li{color:var(--ink)}ul{padding-left:20px}li{margin:4px 0}
 .dim{color:var(--dim)}
 </style>
+<style>.in-app .top{display:none}</style>
+<script>if(location.hash==="#in-app")document.documentElement.classList.add("in-app")</script>
 </head>
 <body>
 <main>
@@ -53,7 +53,7 @@ p,li{color:var(--ink)}ul{padding-left:20px}li{margin:4px 0}
 <p>Payments are handled by Razorpay. We never see or store your card, UPI or bank details. Razorpay's own privacy policy covers what they keep.</p>
 
 <h2>Where it is kept</h2>
-<p>Account data is stored with Supabase, in their Mumbai (India) region. The website is hosted by Vercel. Fonts load from Google Fonts. Some optional further-reading chapters load from Pressbooks sites, which host the open OpenStax textbooks.</p>
+<p>Account data is stored with Supabase, in their Mumbai (India) region. The website is hosted by Vercel. The homepage loads its fonts from Google Fonts. Some optional further-reading chapters load from Pressbooks sites, which host the open OpenStax textbooks.</p>
 
 <h2>What we do not do</h2>
 <ul>

@@ -67,7 +67,7 @@ export function homeView() {
             ${weekStrip()}
             <div class="stack-4">
               ${progressBar(Math.min(1, day().s / 60 / state.settings.goal))}<span class="label"
-                >${Math.floor(day().s / 60)} / ${state.settings.goal} min today</span
+                >${Math.floor(day().s / 60)} / ${state.settings.goal} min</span
               >
             </div></a
           ><a class="card" href="${due ? "#study/all" : "#cards"}" style="justify-content:space-between"

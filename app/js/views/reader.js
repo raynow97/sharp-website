@@ -1,4 +1,5 @@
 import { bookOf, canOpen, chapter } from "../books.js";
+import { NATIVE } from "../config.js";
 import { isDue, liveCards, makeChapterCards } from "../flashcards.js";
 import { icon } from "../icons.js";
 import { isPageView, jumpTo, open, paint, play, player, stop, toggle } from "../player.js";
@@ -19,6 +20,9 @@ export async function readerView(id) {
     return;
   }
   if (!canOpen(book)) {
+    if (NATIVE) {
+      location.replace(`#book/${book.id}`); // the phone apps have no paywall to show in place of the chapter
+    }
     goUnlock();
     return;
   }
@@ -142,13 +146,13 @@ function bind(book, ch) {
   $("rstage").onclick = (e) => {
     const word = e.target.closest("[data-w]");
     if (word) {
-      jumpTo(+word.dataset.w);
+      moveTo(+word.dataset.w);
     } else if (!isPageView() && !e.target.closest("a,button")) {
       toggle();
     }
   };
-  $("rback").onclick = () => jumpTo(previousSentence(player.words, player.shown));
-  $("rfwd").onclick = () => jumpTo(nextSentence(player.words, player.shown));
+  $("rback").onclick = () => moveTo(previousSentence(player.words, player.shown));
+  $("rfwd").onclick = () => moveTo(nextSentence(player.words, player.shown));
   $("rslow").onclick = () => changeSpeed(-25);
   $("rfast").onclick = () => changeSpeed(25);
   $("rview").onclick = () => {
@@ -166,9 +170,15 @@ function bind(book, ch) {
   };
   $("rtrack").onclick = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
-    jumpTo(Math.round(((e.clientX - r.left) / r.width) * (player.words.length - 1)));
+    moveTo(Math.round(((e.clientX - r.left) / r.width) * (player.words.length - 1)));
   };
   $("rtest").onclick = () => testChapter(book, ch);
+}
+
+/** Moves to a word. Moving away from the end also puts the "Chapter done" panel away. */
+function moveTo(i) {
+  $("rend").hidden = true;
+  jumpTo(i);
 }
 
 /** Shows the word or the page, and names the button after the other one. */
