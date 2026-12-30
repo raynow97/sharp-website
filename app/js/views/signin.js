@@ -103,6 +103,10 @@ export function signinView(step) {
       const { error } = await client.auth.signInWithOtp({ email: v, options: { shouldCreateUser: true } });
       $("esend").disabled = false;
       if (error) {
+        if (/email_domain_not_allowed/.test(error.message)) {
+          $("eerr").textContent = "Temporary email addresses do not work here. Use your regular email.";
+          return;
+        }
         const w = waitSecs(error);
         if (w && error.code === "over_email_send_rate_limit") {
           otpEmail = v;
