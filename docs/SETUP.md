@@ -43,7 +43,7 @@ These limits run in the browser, and the chapter files are public. They stop nor
 
 ## 5. Institute codes
 
-The paid plan is Sharp Pro: one year from one payment (₹999, MRP ₹1,499) or one institute code. It does not renew by itself. Institute seats are about ₹600 each, and the institute sets its own price.
+The paid plan is Sharp Pro: one year from one payment (₹999, MRP ₹1,499) or one institute code. It does not renew by itself. Money from institutes is settled by hand, outside the app.
 
 One code opens Pro for a fixed number of students. Each student gets one year from the day they use the code. Always set a last day, so that old codes stop working. Use the SQL editor:
 
