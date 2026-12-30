@@ -69,3 +69,13 @@ test("facts become questions with short answers", () => {
   );
   assert.ok(facts.every((f) => f.q.includes("____")));
 });
+
+test("a sentence that names nothing makes no question", () => {
+  const facts = findFacts(
+    "If the first term is a and the common ratio is r, this is a geometric sequence. Inside is a mass of cells called the nucellus. The mean free path is the average distance a molecule travels between two collisions.",
+  );
+  assert.deepEqual(
+    facts.map((f) => f.a),
+    ["mean free path"],
+  );
+});

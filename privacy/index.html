@@ -23,12 +23,12 @@ p,li{color:var(--ink)}ul{padding-left:20px}li{margin:4px 0}
 .dim{color:var(--dim)}
 </style>
 <style>.in-app .top{display:none}</style>
-<script>if(location.hash==="#in-app")document.documentElement.classList.add("in-app")</script>
+<script>if(location.hash==="#in-app"){document.documentElement.classList.add("in-app");addEventListener("DOMContentLoaded",()=>{document.querySelector("a[href='/terms/']").href="/terms/#in-app"})}</script>
 </head>
 <body>
 <main>
 <div class="top"><a class="logo" href="/">Sh<b>a</b>rp</a><a class="label" href="/app/">Open the app</a></div>
-<span class="label">Last updated 22 December 2026</span>
+<span class="label">Last updated 30 December 2026</span>
 <h1>Privacy policy</h1>
 <p>Sharp is a reading app for students, made by Final Leap. This page says what Sharp keeps about you and why. It covers the website getsharpapp.com and the Sharp apps for iPhone and Android.</p>
 
@@ -47,7 +47,7 @@ p,li{color:var(--ink)}ul{padding-left:20px}li{margin:4px 0}
 <li><b>Institute</b>: if you use a code from an institute, the name of that institute. We tell the institute how many seats are used. We do not show it your progress.</li>
 </ul>
 <p>Files you upload (PDF, EPUB, text) stay on your device. They are not sent to our servers. Flashcards made from them are synced to your account.</p>
-<p>When you sign out, your progress and files stay on that device for your next sign-in. Another person who signs in there does not see them in Sharp. To remove them from a shared device, clear the browser's data for this site.</p>
+<p>When you sign out, your progress and files stay on that device for your next sign-in. Another person who signs in there does not see them in Sharp. To remove them from a shared device, clear the browser's data for this site, or remove the Sharp app from the phone.</p>
 
 <h2>Payments</h2>
 <p>Payments are handled by Razorpay. We never see or store your card, UPI or bank details. Razorpay's own privacy policy covers what they keep.</p>
@@ -62,8 +62,8 @@ p,li{color:var(--ink)}ul{padding-left:20px}li{margin:4px 0}
 <li>We do not use tracking or analytics tools.</li>
 </ul>
 
-<h2>Delete your data</h2>
-<p>In the app, open Profile, then Account, then Delete account. This deletes your account, progress, activity, flashcards and profile at once. You can also write to <a href="mailto:getsharpapp@gmail.com">getsharpapp@gmail.com</a> from your account email, and we will delete it within 7 days. We keep a purchase record only where Indian tax law requires it.</p>
+<h2 id="delete">Delete your data</h2>
+<p>In the app, open Profile, then Account, then Delete account. This deletes your account, progress, activity, flashcards and profile at once, and the files you added on that device. You can also write to <a href="mailto:getsharpapp@gmail.com">getsharpapp@gmail.com</a> from your account email, and we will delete it within 7 days. We keep a purchase record only where Indian tax law requires it.</p>
 
 <h2>Children</h2>
 <p>Sharp is made for students preparing for exams such as JEE and NEET. If you are under 18, use Sharp with the consent of a parent or guardian.</p>

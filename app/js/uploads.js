@@ -112,6 +112,9 @@ export async function addUpload(title, sections) {
   return "";
 }
 
+/** Deletes the text of these uploads from the device. The account they belong to is gone. */
+export const forgetUploads = (ids) => Promise.all(ids.map((id) => uploadStore.del(id).catch(() => {})));
+
 /** Removes an upload with its progress and flashcards. */
 export async function removeUpload(book) {
   const { id } = state.uploads[book.k];

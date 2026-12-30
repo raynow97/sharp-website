@@ -346,6 +346,66 @@ test("with no internet the installed app opens the account and its chapters", as
   assert.deepEqual(errors, []);
 });
 
+test("sign out with no internet holds after a restart", async (t) => {
+  // The real library, with every request to the server cut off.
+  const { context, page, errors } = await env.device({ realSupabase: true });
+  t.after(() => context.close());
+  await page.goto(`${env.site.url}/app/`);
+  await page.waitForSelector("#em");
+  await page.evaluate(async () => {
+    const { config } = await import("/app/js/config.js");
+    const user = { id: "uid-asha", email: "asha@test.in" };
+    const part = (x) => btoa(JSON.stringify(x)).replace(/=+$/, "");
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    localStorage.setItem(
+      `sb-${new URL(config.SUPABASE_URL).hostname.split(".")[0]}-auth-token`,
+      JSON.stringify({
+        access_token: `${part({ alg: "HS256" })}.${part({ sub: user.id, exp })}.c2ln`,
+        refresh_token: "r",
+        token_type: "bearer",
+        expires_in: 3600,
+        expires_at: exp,
+        user,
+      }),
+    );
+  });
+  await page.reload();
+  await page.waitForSelector(".grid-home");
+  await signOut(page);
+  await page.waitForFunction(() => !Object.keys(localStorage).some((k) => k.endsWith("-auth-token")));
+  await page.reload();
+  await page.waitForSelector("#em");
+  assert.deepEqual(errors, []);
+});
+
+test("deleting the account removes its files from the device", async (t) => {
+  const page = await app(t);
+  await go(page, "#library", "#file");
+  await page.setInputFiles("#file", {
+    name: "my-notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("Some words of my own. ".repeat(40)),
+  });
+  await page.waitForFunction(() => location.hash.startsWith("#book/up-"));
+  const files = () =>
+    page.evaluate(
+      () =>
+        new Promise((ok) => {
+          const open = indexedDB.open("sharp", 1);
+          open.onsuccess = () => {
+            const q = open.result.transaction("up").objectStore("up").count();
+            q.onsuccess = () => ok(q.result);
+          };
+        }),
+    );
+  assert.equal(await files(), 1);
+  await go(page, "#account", "#del");
+  await page.click("#del");
+  await page.click("dialog button:has-text('Delete account'), .dialog button:has-text('Delete account')");
+  await page.waitForSelector("#em");
+  assert.equal(await files(), 0);
+});
+
 test("the home cards hold long numbers on a narrow phone", async (t) => {
   const setup = () => {
     const days = Array.from({ length: 112 }, (_, k) => {

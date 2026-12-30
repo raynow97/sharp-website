@@ -17,7 +17,7 @@ Copy each block as it is. The images are in the project's `sharp-store` folder. 
 - Website and support: https://www.getsharpapp.com
 - Email: getsharpapp@gmail.com
 - Privacy policy: https://www.getsharpapp.com/privacy/
-- Account deletion page (Google): https://www.getsharpapp.com/privacy/ (section "Delete your data")
+- Account deletion page (Google): https://www.getsharpapp.com/privacy/#delete
 
 Do not write a price, "buy on our website" or the word "Lifetime" in either listing. Apple does not allow it in a listing.
 
@@ -72,7 +72,7 @@ To try the main features: Library > Physics Class 11 > any chapter > Play. Then 
 
 ### App Privacy
 
-Collected, linked to the user, used for app functionality only, never for tracking: Email Address, Name, User ID, Other User Content, Product Interaction. Add Purchase History when payments open. Keep this the same as `ios/App/App/PrivacyInfo.xcprivacy`.
+Collected, linked to the user, used for app functionality only, never for tracking: Email Address, Name, Other User Contact Info (the optional social link), User ID, Other User Content, Product Interaction. Add Purchase History when payments open. Keep this the same as `ios/App/App/PrivacyInfo.xcprivacy`.
 
 ## Google Play only
 
@@ -87,5 +87,5 @@ Collected, linked to the user, used for app functionality only, never for tracki
 ### Data safety
 
 - Collects data: Yes. Shares data: No. Encrypted in transit: Yes. Users can ask for deletion: Yes.
-- Collected for app functionality: Name (optional), Email address, User IDs, App interactions, Other user-generated content.
+- Collected for app functionality: Name (optional), Email address, User IDs, Other info (the optional social link), App interactions, Other user-generated content.
 - Add Purchase history when payments open.
