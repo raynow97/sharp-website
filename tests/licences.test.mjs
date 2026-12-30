@@ -12,7 +12,7 @@ async function database() {
   // What Supabase provides before our schema runs, with its default grants.
   await db.exec(`
     create role anon; create role authenticated; create role service_role;
-    create schema auth; create table auth.users (id uuid primary key);
+    create schema auth; create table auth.users (id uuid primary key, email text);
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.uid', true), '')::uuid $$;
     grant usage on schema public, auth to anon, authenticated;
@@ -24,7 +24,7 @@ async function database() {
     await db.exec(readFileSync(new URL(`migrations/${f}`, root), "utf8"));
   }
   for (let n = 1; n <= 5; n++) {
-    await db.query("insert into auth.users values ($1)", [uid(n)]);
+    await db.query("insert into auth.users (id) values ($1)", [uid(n)]);
   }
   const as = async (n, sql, args = []) => {
     await db.exec(`set role authenticated; set request.uid = '${n ? uid(n) : ""}'`);
@@ -99,4 +99,35 @@ test("students cannot read codes, make codes or give themselves Lifetime", async
   await assert.rejects(as(1, "update profiles set plan = 'lifetime'"), denied);
   await assert.rejects(as(1, "update profiles set licence = 'x'"), denied);
   await assert.rejects(as(null, "select redeem_code('X')"), /sign in first/);
+});
+
+test("a throwaway email cannot make or move to an account", async () => {
+  const { db, as } = await database();
+  const list = readFileSync(new URL("blocked-domains.txt", root), "utf8").trim().split("\n");
+  assert.ok(list.length > 12000);
+  assert.deepEqual(
+    list.filter((d) => d !== d.toLowerCase() || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)),
+    [],
+  );
+  await db.query("insert into blocked_email_domains (domain) select unnest($1::text[])", [list]);
+  let n = 10;
+  const join = (email) => db.query("insert into auth.users (id, email) values ($1, $2)", [uid(++n), email]);
+  for (const bad of ["a@mailinator.com", "a@x.y.mailinator.com", "A@YOPmail.com", "a@blobapps.com"]) {
+    await assert.rejects(join(bad), { code: "PT403", message: "email_domain_not_allowed" }, bad);
+  }
+  for (const d of [
+    "gmail.com yahoo.com yahoo.co.in outlook.com hotmail.com live.com icloud.com rediffmail.com zohomail.in",
+    "proton.me privaterelay.appleid.com duck.com my-mailinator.com iitb.ac.in getsharpapp.com",
+  ].flatMap((x) => x.split(" "))) {
+    await join(`a@${d}`);
+  }
+  await assert.rejects(db.query("update auth.users set email = 'b@yopmail.com' where email = 'a@gmail.com'"));
+  await assert.rejects(as(1, "select * from blocked_email_domains"), /permission denied/);
+});
+
+test("an account made before its domain was blocked keeps working", async () => {
+  const { db } = await database();
+  await db.query("update auth.users set email = 'a@later.com' where id = $1", [uid(1)]);
+  await db.query("insert into blocked_email_domains (domain) values ('later.com')");
+  await db.query("update auth.users set email = 'a@later.com' where id = $1", [uid(1)]);
 });

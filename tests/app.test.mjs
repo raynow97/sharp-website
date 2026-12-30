@@ -454,3 +454,11 @@ test("reading waits when the app goes to the background", async (t) => {
   });
   assert.equal(await page.getAttribute("#rplay", "aria-label"), "Play");
 });
+
+test("a throwaway email is refused with a clear message", async (t) => {
+  const page = await app(t, { email: null });
+  await page.fill("#em", "asha@mailinator.com");
+  await page.click("#esend");
+  await page.waitForFunction(() => /regular email/.test(document.querySelector("#eerr").textContent));
+  assert.equal(await page.locator("#code").count(), 0);
+});

@@ -82,7 +82,11 @@
           return { data: { session: user ? { user } : null }, error: null };
         },
         onAuthStateChange: (fn) => (callback = fn),
-        signInWithOtp: async () => ({ error: null }),
+        signInWithOtp: async ({ email }) => ({
+          error: email.endsWith("@mailinator.com")
+            ? { status: 403, message: "email_domain_not_allowed" }
+            : null,
+        }),
         verifyOtp: async ({ email }) => (
           setUser({ id: `uid-${email.split("@")[0]}`, email }),
           { error: null }

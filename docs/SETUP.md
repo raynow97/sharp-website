@@ -60,3 +60,27 @@ Codes work on the website only. Apple does not allow codes that open content ins
 ## 6. Mobile apps
 
 The iOS and Android apps show no buy button and no link to buy. Google allows this. Apple allows a plan bought on the web to open in the app only if the app sells it too, so add an Apple in-app purchase before Lifetime goes on sale. See mobile/STORE.md.
+
+## 7. Blocked email services
+
+New accounts cannot use a throwaway email service. The database does the check, so it covers the website and both phone apps. Accounts that exist already still sign in.
+
+The list is `supabase/blocked-domains.txt`. It comes from the public domain list [disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains), plus the domains blocked in Echo and a few test domains. To load it, or to load a newer copy after a merge, run this in the SQL editor:
+
+```sql
+create extension if not exists http with schema extensions;
+insert into blocked_email_domains (domain)
+select unnest(string_to_array(trim(e'\n' from content), e'\n'))
+from extensions.http_get('https://raw.githubusercontent.com/raynow97/sharp-website/main/supabase/blocked-domains.txt')
+where status = 200
+on conflict do nothing;
+```
+
+To change one domain:
+
+```sql
+insert into blocked_email_domains (domain, note) values ('example-spam.com', 'fake sign-ups');
+delete from blocked_email_domains where domain = 'example-spam.com';
+```
+
+To turn the block off, empty the list: `delete from blocked_email_domains;`.

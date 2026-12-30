@@ -33,6 +33,7 @@ The site is static. There is no build step: the browser loads the files in this 
 | How words play | `app/js/player.js`, `shared/pacing.js` |
 | How facts become flashcards | `app/js/facts.js` |
 | Institute codes | `app/js/licence.js`, `supabase/migrations/20261222_licences.sql` |
+| Blocked email services | `supabase/blocked-domains.txt`, then [docs/SETUP.md](docs/SETUP.md) part 7 |
 | Colours and spacing | the top of `app/app.css` |
 
 ## Run and test
