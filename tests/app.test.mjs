@@ -378,6 +378,16 @@ test("sign out with no internet holds after a restart", async (t) => {
   assert.deepEqual(errors, []);
 });
 
+test("the profile shows the plan of a paid account", async (t) => {
+  const page = await app(t);
+  await go(page, "#profile", "#pn");
+  assert.equal(await page.locator(".tag--plan").count(), 0);
+  await go(page, "#home", ".grid-home");
+  await makePaid(page);
+  await go(page, "#profile", "#pn");
+  assert.equal(await page.locator(".tag--plan").textContent(), "Lifetime");
+});
+
 test("deleting the account removes its files from the device", async (t) => {
   const page = await app(t);
   await go(page, "#library", "#file");

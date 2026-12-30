@@ -1,5 +1,5 @@
 import { bookProgress, books, canOpen, chapterProgress, minsLeft } from "../books.js";
-import { FREE, NATIVE } from "../config.js";
+import { FREE, NATIVE, UPGRADE_HINT } from "../config.js";
 import { cardsFull, liveCards, makeBookCards } from "../flashcards.js";
 import { icon } from "../icons.js";
 import { state } from "../state.js";
@@ -43,7 +43,7 @@ export function bookView(id) {
               <p class="sub">
                 ${
                   NATIVE
-                    ? "This book is not in your plan."
+                    ? `This book is not in your plan. ${UPGRADE_HINT}`
                     : "This book is part of Sharp Lifetime. One payment opens every book, uploads and unlimited flashcards."
                 }
               </p>
