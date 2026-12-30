@@ -65,10 +65,20 @@ function leave(options) {
   buildBooks();
 }
 
+/** Ends the session on this device only. With no internet Supabase keeps the saved session, and the next
+    start would sign the same person in again, so then it is removed here. */
+async function endSession() {
+  const late = new Promise((ok) => setTimeout(ok, START_TIMEOUT, { error: "late" }));
+  const { error } = await Promise.race([client.auth.signOut({ scope: "local" }), late]);
+  if (error) {
+    localStorage.removeItem(client.auth.storageKey);
+  }
+}
+
 export async function signOut() {
   await push();
   leave();
-  await client.auth.signOut();
+  await endSession();
 }
 
 /** Returns false if the server refused. */
@@ -78,7 +88,7 @@ export async function deleteAccount() {
     return false;
   }
   leave({ forget: true });
-  await client.auth.signOut();
+  await endSession();
   return true;
 }
 

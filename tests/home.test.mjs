@@ -86,3 +86,16 @@ test("home, privacy and terms fit a phone and link to each other", async (t) => 
     }
   }
 });
+
+test("terms and privacy opened from the phone app never show the menu", async (t) => {
+  const { context, page } = await env.device();
+  t.after(() => context.close());
+  await page.goto(`${env.site.url}/terms/#in-app`);
+  assert.equal(await page.locator(".top").isVisible(), false);
+  await page.click("a[href*='/privacy/']");
+  await page.waitForURL("**/privacy/#in-app");
+  assert.equal(await page.locator(".top").isVisible(), false);
+  await page.click("a[href*='/terms/']");
+  await page.waitForURL("**/terms/#in-app");
+  assert.equal(await page.locator(".top").isVisible(), false);
+});

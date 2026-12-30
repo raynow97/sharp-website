@@ -3,6 +3,7 @@ import { icon } from "../icons.js";
 import { state } from "../state.js";
 import { client, deleteAccount, pull, signOut } from "../sync.js";
 import { confirmBox, shell, toast, view } from "../ui.js";
+import { forgetUploads } from "../uploads.js";
 import { $, esc, html } from "../util.js";
 
 export function accountView() {
@@ -64,7 +65,7 @@ export function accountView() {
               }<button class="btn btn--ghost btn--block" id="signout">${icon("out")}Sign out</button>
               <div class="danger">
                 <button class="textlink textlink--quiet" id="del">Delete account</button>
-                <p class="sub sub--sm">Permanent. Removes your profile, progress and flashcards.</p>
+                <p class="sub sub--sm">Permanent. Removes your profile, progress, flashcards and files.</p>
                 <a
                   class="textlink textlink--quiet"
                   href="${sitePage("privacy")}"
@@ -107,10 +108,12 @@ export function accountView() {
   $("del").onclick = () =>
     confirmBox(
       "Delete your account?",
-      "This removes your profile, reading progress and flashcards for good, on every device.",
+      "This removes your profile, reading progress and flashcards on every device, and the files you added on this one.",
       "Delete account",
       async () => {
+        const files = state.uploads.map((u) => u.id);
         if (await deleteAccount()) {
+          await forgetUploads(files);
           location.hash = "#signin";
           toast("Account deleted");
         } else {

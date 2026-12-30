@@ -6,6 +6,9 @@ const VAGUE_WORDS = new Set(
     " ",
   ),
 );
+// "If f is ..." or "Inside is ...": the words before the verb are not the name of a thing.
+const NOT_A_NAME =
+  /^(if|so|here|suppose|knowing|main|most|thus|hence|then|inside|outside|further|where|when|while|from|at|in|on|for|as|by|with|after|before|during|under|near|between|because|since|both|all|only|lowest|highest|third|person|head|term|full|opposition)\b|\b(it|them|these|those|word|product)$/i;
 /** Returns up to `max` { q, a } pairs. */
 export function findFacts(text, max = 6) {
   const out = [];
@@ -81,6 +84,7 @@ export function findFacts(text, max = 6) {
           subj,
         ) ||
         VAGUE_WORDS.has(core) ||
+        NOT_A_NAME.test(core) ||
         /^the same\b|, and |, but /i.test(pred)
       ) {
         continue;
