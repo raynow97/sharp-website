@@ -1,5 +1,6 @@
 import { NATIVE, config } from "./config.js";
-import { saveNow, state } from "./state.js";
+import { startPro } from "./plan.js";
+import { saveNow } from "./state.js";
 import { client, user } from "./sync.js";
 import { toast } from "./ui.js";
 import { loadScript } from "./util.js";
@@ -29,7 +30,7 @@ export async function buy(btn, msg) {
       amount: data.amount,
       currency: "INR",
       name: "Sharp",
-      description: "Sharp Lifetime",
+      description: "Sharp Pro, 1 year",
       prefill: { email: user.email || "" },
       theme: { color: "#151514" },
       modal: {
@@ -47,10 +48,9 @@ export async function buy(btn, msg) {
             "We could not confirm the payment yet. If money left your account, press Restore purchase in a minute.";
           return;
         }
-        state.profile.plan = "lifetime";
-        state.profile.paid_at = new Date().toISOString();
+        startPro(v.data.until);
         saveNow();
-        toast("Lifetime unlocked. Thank you.");
+        toast("Pro is on for one year. Thank you.");
         location.hash = "#home";
       },
     });

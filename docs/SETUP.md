@@ -22,7 +22,7 @@ Install the Supabase CLI, then run from the repo root:
 supabase link --project-ref <ref>
 supabase functions deploy pay
 supabase functions deploy delete-account
-supabase secrets set RAZORPAY_KEY_ID=rzp_live_xxx RAZORPAY_KEY_SECRET=xxx PRICE_PAISE=50000
+supabase secrets set RAZORPAY_KEY_ID=rzp_live_xxx RAZORPAY_KEY_SECRET=xxx PRICE_PAISE=99900
 ```
 
 Never put the Razorpay key secret or the service role key in `app/config.js`. That file is public.
@@ -43,14 +43,16 @@ These limits run in the browser, and the chapter files are public. They stop nor
 
 ## 5. Institute codes
 
-One code opens Lifetime for a fixed number of students. Run `supabase/migrations/20261222_licences.sql` once. Then use the SQL editor:
+The paid plan is Sharp Pro: one year from one payment (₹999, MRP ₹1,499) or one institute code. It does not renew by itself. Institute seats are about ₹600 each, and the institute sets its own price.
+
+One code opens Pro for a fixed number of students. Each student gets one year from the day they use the code. Always set a last day, so that old codes stop working. Use the SQL editor:
 
 ```sql
-select create_licence('ABC Classes', 100);                 -- returns the code
-select create_licence('ABC Classes', 100, '2027-06-30');   -- last day to use the code
+select create_licence('ABC Classes', 100, '2027-06-30');   -- returns the code; the date is the last day to use it
 update licences set seats = 150 where code = 'ABCD-EFGH-JK';
 select * from licence_usage();                             -- seats used by each institute
-select revoke_licence('ABCD-EFGH-JK');                     -- takes the access back
+select revoke_licence('ABCD-EFGH-JK');                     -- takes the unused time back
+select refund_payment('order_xxx');                        -- after you refund a payment in Razorpay
 ```
 
 Send the institute this link: `https://www.getsharpapp.com/app/#join/ABCD-EFGH-JK`. The student opens it, signs in and presses **Use code**.
@@ -59,7 +61,7 @@ Codes work on the website only. Apple does not allow codes that open content ins
 
 ## 6. Mobile apps
 
-The iOS and Android apps show no buy button and no link to buy. Google allows this. Apple allows a plan bought on the web to open in the app only if the app sells it too, so add an Apple in-app purchase before Lifetime goes on sale. See mobile/STORE.md.
+The iOS and Android apps show no buy button and no link to buy. Google allows this. Apple allows a plan bought on the web to open in the app only if Apple agrees that Sharp is a reader app, or if the app sells the plan too. Do not sell Pro to single users before that. See mobile/STORE.md.
 
 ## 7. Blocked email services
 

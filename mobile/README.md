@@ -38,5 +38,5 @@ The result is `android/app/build/outputs/bundle/release/app-release.aab`.
 
 - App id: `com.getsharpapp.sharp`. If you reserved another id in App Store Connect or Play Console, change it in `capacitor.config.json` before the first upload.
 - Icons and splash screens come from `assets/` (`npx @capacitor/assets generate`).
-- The apps have no buy button and no link to buy. Read "Before you submit" in STORE.md before Lifetime goes on sale: Apple then needs an in-app purchase.
+- The apps have no buy button and no link to buy. Read "Before you submit" in STORE.md before Pro goes on sale: Apple must first accept Sharp as a reader app.
 - The app needs `app/config.js` filled in (Supabase keys) before release.
