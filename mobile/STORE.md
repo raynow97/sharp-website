@@ -4,7 +4,11 @@ Copy each block as it is. The images are in the project's `sharp-store` folder. 
 
 ## Before you submit
 
-1. **Apple and Lifetime.** Guideline 3.1.3(b) lets an app open something bought on the web only if the app also sells it with in-app purchase. Do not sell Lifetime to single users on the web until the iPhone app has that purchase. Students with an institute code fall under 3.1.3(c).
+1. **Lifetime is sold on the website only** (Ray, 2026-12-30; rules checked the same day).
+   - **Apple, India and every country except the United States:** the app must not have a button, link or words that send people to the website to pay (3.1.1(a), 3.1.3).
+   - **Apple, opening a web purchase in the app:** 3.1.3(b) allows it only if the app also sells it with in-app purchase. The other way is 3.1.3(a), a "reader" app: books as the primary function and no in-app purchase. With Apple's External Link Account Entitlement, a reader app may show one plain link, "Go to getsharpapp.com to create or manage your account", with no price. Apple decides if Sharp qualifies. Get that answer before Lifetime goes on sale to single users.
+   - **Google:** the app may say "Go to getsharpapp.com to upgrade" as plain text, with no link. The Android app shows this when `RAZORPAY_KEY_ID` is set at build time.
+   - Students with an institute code fall under 3.1.3(c).
 2. **Google closed test.** If the Play account is a personal account made after 13 November 2023, Google needs 12 testers for 14 days in a row before you can publish. An organisation account does not need this.
 3. **Review login.** In Supabase, open Authentication > Users > Add user. Use `review@getsharpapp.com`, choose a password and turn on Auto Confirm. Then run this in the SQL editor: `update profiles set plan = 'lifetime' where id = (select id from auth.users where email = 'review@getsharpapp.com');`
 4. **Keep the database awake.** A free Supabase project sleeps after 7 days with no use. If it sleeps during review, sign-in fails and the app is rejected.

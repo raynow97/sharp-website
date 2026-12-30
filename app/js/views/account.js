@@ -1,4 +1,4 @@
-import { NATIVE, ONLINE, sitePage } from "../config.js";
+import { NATIVE, ONLINE, UPGRADE_HINT, sitePage } from "../config.js";
 import { icon } from "../icons.js";
 import { state } from "../state.js";
 import { client, deleteAccount, pull, signOut } from "../sync.js";
@@ -56,7 +56,7 @@ export function accountView() {
                 !paid && !NATIVE
                   ? html`<a class="btn btn--primary btn--block" href="#unlock">Unlock lifetime</a>`
                   : ""
-              }${
+              }${!paid && UPGRADE_HINT ? html`<p class="sub">${UPGRADE_HINT}</p>` : ""}${
                 NATIVE
                   ? ""
                   : html`<button class="btn btn--ghost btn--block" id="restore">

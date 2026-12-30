@@ -18,6 +18,7 @@ export function profileView() {
         <span class="avatar avatar--lg">${esc(initial())}</span>
         <div class="stack-4">
           <h1 class="title--lg">${esc(state.profile.name || "Your name")}</h1>
+          ${state.profile.plan === "lifetime" ? html`<span class="tag tag--plan">Lifetime</span>` : ""}
           <span class="label">${esc(state.profile.email || (ONLINE ? "" : "On this device"))}</span>
         </div>
       </div>

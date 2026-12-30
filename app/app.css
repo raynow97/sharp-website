@@ -613,6 +613,11 @@ s {
   padding: 2px 8px;
   color: var(--dim);
 }
+.tag--plan {
+  align-self: flex-start;
+  color: var(--focus);
+  border-color: var(--focus);
+}
 
 /* ---------- list rows ---------- */
 .list {
