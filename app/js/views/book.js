@@ -44,10 +44,10 @@ export function bookView(id) {
                 ${
                   NATIVE
                     ? `This book is not in your plan. ${UPGRADE_HINT}`
-                    : "This book is part of Sharp Lifetime. One payment opens every book, uploads and unlimited flashcards."
+                    : "This book is part of Sharp Pro. One payment opens every book, uploads and unlimited flashcards for a year."
                 }
               </p>
-              ${NATIVE ? "" : html`<a class="btn btn--primary" href="#unlock">Unlock lifetime</a>`}
+              ${NATIVE ? "" : html`<a class="btn btn--primary" href="#unlock">Get Sharp Pro</a>`}
             </div>`
           : html`<div class="grid-2">
                 <a class="btn btn--primary" href="#read/${esc(nx.id)}"
@@ -128,7 +128,7 @@ export function bookView(id) {
       status.textContent = n
         ? `${n} cards made from this book.`
         : cardsFull()
-          ? `Free accounts keep ${FREE.cards} cards.${NATIVE ? "" : " Lifetime has no limit."}`
+          ? `Free accounts keep ${FREE.cards} cards.${NATIVE ? "" : " Pro has no limit."}`
           : "No clear facts found to turn into cards.";
       if (n) {
         setTimeout(() => (location.hash = `#deck/${b.id}`), 700);

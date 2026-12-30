@@ -293,7 +293,7 @@ function renderLib() {
     const pos = +storage.get(`sharp-pos-${c.id}`) || 0;
     const pc = c.w > 1 ? Math.round((pos / (c.w - 1)) * 100) : 0;
     if (isLocked(c)) {
-      b.append(sp("", c.n), document.createTextNode(c.t), sp("", ""), sp("m", "Lifetime"));
+      b.append(sp("", c.n), document.createTextNode(c.t), sp("", ""), sp("m", "Pro"));
       L.appendChild(b);
       return;
     }

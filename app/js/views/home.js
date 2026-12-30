@@ -1,7 +1,9 @@
 import { bestStreak, day, streak } from "../activity.js";
 import { bookOf, chapterProgress, libraryIndex } from "../books.js";
 import { dueCards, liveCards } from "../flashcards.js";
+import { NATIVE } from "../config.js";
 import { icon } from "../icons.js";
+import { planNotice } from "../plan.js";
 import { bindSearch, courseChips, onCourse, searchBox, shelves, weekStrip } from "../shelves.js";
 import { state } from "../state.js";
 import { dateLabel, hello, initial, progressBar, shell, view } from "../ui.js";
@@ -43,6 +45,7 @@ export function homeView() {
         <p class="sub">Your place is saved, so you can stop any time.</p>
         <a class="btn btn--primary btn--block" href="#book/phy-11">${icon("play")}Open Physics Class 11</a>
       </div>`;
+  const notice = planNotice();
   view(
     html`<header class="head">
         <div class="stack-4">
@@ -53,7 +56,13 @@ export function homeView() {
         </div>
         <a class="avatar" href="#profile" aria-label="Profile">${esc(initial())}</a>
       </header>
-      ${searchBox()}
+      ${
+        notice
+          ? html`<div class="banner" id="plannote">
+              <span>${notice}</span>${NATIVE ? "" : html`<a class="textlink" href="#unlock">Renew</a>`}
+            </div>`
+          : ""
+      }${searchBox()}
       <div id="homeBody" class="stack-16" style="gap:var(--s6)">
         <div class="grid-home">
           ${cont}<a class="card" href="#cards" style="justify-content:space-between"

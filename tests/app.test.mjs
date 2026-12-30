@@ -28,14 +28,14 @@ const server = (page, table) => page.evaluate((x) => window.server.db[x], table)
 const makePaid = async (page) => {
   await page.evaluate(() => {
     const db = window.server.db;
-    db.profiles[0].plan = "lifetime";
+    db.profiles[0].plan = "pro";
     localStorage.setItem("stub-db", JSON.stringify(db));
   });
   await page.reload();
   await page.waitForSelector(".grid-home");
   await page.waitForFunction(() => {
     const k = Object.keys(localStorage).find((x) => x.startsWith("sharp-app-v1:"));
-    return k && JSON.parse(localStorage[k]).profile.plan === "lifetime";
+    return k && JSON.parse(localStorage[k]).profile.plan === "pro";
   });
 };
 const record = (page, email) =>
@@ -385,7 +385,50 @@ test("the profile shows the plan of a paid account", async (t) => {
   await go(page, "#home", ".grid-home");
   await makePaid(page);
   await go(page, "#profile", "#pn");
-  assert.equal(await page.locator(".tag--plan").textContent(), "Lifetime");
+  assert.equal(await page.locator(".tag--plan").textContent(), "Pro");
+});
+
+test("Pro ends after its year, and the reader hears about it first", async (t) => {
+  const page = await app(t);
+  const days = (n) => new Date(Date.now() + n * 864e5).toISOString();
+  const setUntil = async (until) => {
+    await go(page, "#home", ".grid-home");
+    await page.evaluate((x) => {
+      Object.assign(window.server.db.profiles[0], { plan: "pro", plan_until: x });
+      localStorage.setItem("stub-db", JSON.stringify(window.server.db));
+    }, until);
+    await page.reload();
+    await page.waitForSelector(".grid-home");
+    await page.waitForFunction((x) => {
+      const k = Object.keys(localStorage).find((y) => y.startsWith("sharp-app-v1:"));
+      return k && JSON.parse(localStorage[k]).profile.plan_until === x;
+    }, until);
+    await go(page, "#cards", "#mk");
+    await go(page, "#home", ".grid-home");
+  };
+  const locked = async () => {
+    await go(page, "#book/che-12", ".bookhead");
+    return (await page.locator("#gen").count()) === 0;
+  };
+
+  await setUntil(days(200));
+  assert.equal(await page.locator("#plannote").count(), 0);
+  assert.equal(await locked(), false);
+  await go(page, "#account", "#signout");
+  assert.match(await page.locator(".rows").textContent(), /Pro until/);
+  assert.equal(await page.locator("a[href='#unlock']").count(), 0, "no early renewal");
+
+  await setUntil(days(10));
+  assert.match(await page.locator("#plannote").textContent(), /Your Pro year ends on/);
+  assert.equal(await locked(), false);
+  await go(page, "#unlock", ".pay");
+  assert.match(await page.locator(".pay").textContent(), /Your new year starts on/);
+
+  await setUntil(days(-1));
+  assert.match(await page.locator("#plannote").textContent(), /ended on/);
+  assert.equal(await locked(), true);
+  await go(page, "#profile", "#pn");
+  assert.equal(await page.locator(".tag--plan").count(), 0);
 });
 
 test("deleting the account removes its files from the device", async (t) => {

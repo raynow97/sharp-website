@@ -99,7 +99,7 @@
         if (found && found.ok) {
           Object.assign(
             db.profiles.find((p) => p.id === user.id),
-            { plan: "lifetime", licence: found.name },
+            { plan: "pro", plan_until: found.until || null, licence: found.name },
           );
           keep();
         }

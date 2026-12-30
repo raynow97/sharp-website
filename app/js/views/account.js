@@ -1,5 +1,6 @@
 import { NATIVE, ONLINE, UPGRADE_HINT, sitePage } from "../config.js";
 import { icon } from "../icons.js";
+import { longDate, planNow, planNotice } from "../plan.js";
 import { state } from "../state.js";
 import { client, deleteAccount, pull, signOut } from "../sync.js";
 import { confirmBox, shell, toast, view } from "../ui.js";
@@ -8,8 +9,9 @@ import { $, esc, html } from "../util.js";
 
 export function accountView() {
   shell("profile");
-  const { plan, licence } = state.profile;
-  const paid = plan === "lifetime";
+  const { licence } = state.profile;
+  const { pro, until, ended, renewable } = planNow();
+  const notice = planNotice();
   view(
     html`<div class="topbar topbar--nav">
         <a class="iconbtn" href="#profile" aria-label="Back">${icon("back")}</a
@@ -25,38 +27,32 @@ export function accountView() {
                 <div class="row">
                   <span class="row__k">Plan</span
                   ><span class="row__v"
-                    >${paid ? html`Lifetime <span class="tag">${licence ? "Institute" : "Paid"}</span>` : "Free"}</span
+                    >${pro ? html`Pro <span class="tag">${licence ? "Institute" : "Paid"}</span>` : "Free"}</span
                   >
                 </div>
                 ${
-                  licence
+                  licence && pro
                     ? html`<div class="row">
                         <span class="row__k">Given by</span><span class="row__v">${esc(licence)}</span>
                       </div>`
                     : ""
                 }
                 ${
-                  paid && state.profile.paid_at && !licence
+                  until
                     ? html`<div class="row">
-                        <span class="row__k">Purchased</span
-                        ><span class="row__v"
-                          >${esc(
-                            new Date(state.profile.paid_at).toLocaleDateString("en-IN", {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            }),
-                          )}</span
-                        >
+                        <span class="row__k">${ended ? "Pro ended" : "Pro until"}</span
+                        ><span class="row__v">${longDate(until)}</span>
                       </div>`
                     : ""
                 }
               </div>
-              ${
-                !paid && !NATIVE
-                  ? html`<a class="btn btn--primary btn--block" href="#unlock">Unlock lifetime</a>`
+              ${notice ? html`<p class="sub">${notice}</p>` : ""}${
+                (!pro || renewable) && !NATIVE
+                  ? html`<a class="btn btn--primary btn--block" href="#unlock"
+                      >${renewable ? "Renew Sharp Pro" : "Get Sharp Pro"}</a
+                    >`
                   : ""
-              }${!paid && UPGRADE_HINT ? html`<p class="sub">${UPGRADE_HINT}</p>` : ""}${
+              }${(!pro || renewable) && UPGRADE_HINT ? html`<p class="sub">${UPGRADE_HINT}</p>` : ""}${
                 NATIVE
                   ? ""
                   : html`<button class="btn btn--ghost btn--block" id="restore">
@@ -94,11 +90,7 @@ export function accountView() {
       console.warn("restore", e);
     }
     await pull();
-    toast(
-      state.profile.plan === "lifetime"
-        ? "Lifetime is active"
-        : `No purchase found for ${state.profile.email}`,
-    );
+    toast(planNow().pro ? "Pro is active" : `No purchase found for ${state.profile.email}`);
     accountView();
   };
   $("signout").onclick = async () => {

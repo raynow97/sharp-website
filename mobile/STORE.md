@@ -4,13 +4,13 @@ Copy each block as it is. The images are in the project's `sharp-store` folder. 
 
 ## Before you submit
 
-1. **Lifetime is sold on the website only** (Ray, 2026-12-30; rules checked the same day).
+1. **Sharp Pro (one year, no auto-renewal) is sold on the website only** (Ray, 2026-12-30; rules checked the same day).
    - **Apple, India and every country except the United States:** the app must not have a button, link or words that send people to the website to pay (3.1.1(a), 3.1.3).
-   - **Apple, opening a web purchase in the app:** 3.1.3(b) allows it only if the app also sells it with in-app purchase. The other way is 3.1.3(a), a "reader" app: books as the primary function and no in-app purchase. With Apple's External Link Account Entitlement, a reader app may show one plain link, "Go to getsharpapp.com to create or manage your account", with no price. Apple decides if Sharp qualifies. Get that answer before Lifetime goes on sale to single users.
+   - **Apple, opening a web purchase in the app:** 3.1.3(b) allows it only if the app also sells it with in-app purchase. The other way is 3.1.3(a), a "reader" app: books as the primary function and no in-app purchase. With Apple's External Link Account Entitlement, a reader app may show one plain link, "Go to getsharpapp.com to create or manage your account", with no price. Apple decides if Sharp qualifies. Get that answer before Pro goes on sale to single users. A yearly plan fits: 3.1.3(a) covers "previously purchased content or content subscriptions".
    - **Google:** the app may say "Go to getsharpapp.com to upgrade" as plain text, with no link. The Android app shows this when `RAZORPAY_KEY_ID` is set at build time.
-   - Students with an institute code fall under 3.1.3(c).
+   - Students with an institute code fall under 3.1.3(c), which needs a sale from us to the institute. If an institute sells seats on to students, Apple can call that a consumer sale. Reader status covers this too.
 2. **Google closed test.** If the Play account is a personal account made after 13 November 2023, Google needs 12 testers for 14 days in a row before you can publish. An organisation account does not need this.
-3. **Review login.** In Supabase, open Authentication > Users > Add user. Use `review@getsharpapp.com`, choose a password and turn on Auto Confirm. Then run this in the SQL editor: `update profiles set plan = 'lifetime' where id = (select id from auth.users where email = 'review@getsharpapp.com');`
+3. **Review login.** In Supabase, open Authentication > Users > Add user. Use `review@getsharpapp.com`, choose a password and turn on Auto Confirm. Then run this in the SQL editor: `update profiles set plan = 'pro', plan_until = null where id = (select id from auth.users where email = 'review@getsharpapp.com');`
 4. **Keep the database awake.** A free Supabase project sleeps after 7 days with no use. If it sleeps during review, sign-in fails and the app is rejected.
 
 ## Text for both stores
@@ -23,7 +23,7 @@ Copy each block as it is. The images are in the project's `sharp-store` folder. 
 - Privacy policy: https://www.getsharpapp.com/privacy/
 - Account deletion page (Google): https://www.getsharpapp.com/privacy/#delete
 
-Do not write a price, "buy on our website" or the word "Lifetime" in either listing. Apple does not allow it in a listing.
+Do not write a price, "buy on our website" or "Pro" in either listing. Apple does not allow it in a listing.
 
 ### Description
 

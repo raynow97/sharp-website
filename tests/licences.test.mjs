@@ -39,16 +39,34 @@ async function database() {
     (await db.query("select create_licence($1, $2, $3) c", [args[0], args[1], args[2] ?? null])).rows[0].c;
   const plan = async (n) =>
     (await db.query("select plan, licence from profiles where id = $1", [uid(n)])).rows[0];
-  return { db, as, redeem, create, plan };
+  const daysLeft = async (n) =>
+    (
+      await db.query(
+        "select round(extract(epoch from plan_until - now()) / 86400)::int d from profiles where id = $1",
+        [uid(n)],
+      )
+    ).rows[0].d;
+  const pay = async (n, order) => {
+    await db.query("insert into payments (user_id, order_id, amount) values ($1, $2, 99900)", [
+      uid(n),
+      order,
+    ]);
+    await db.query("select record_payment($1, $2)", [order, `pay_${order}`]);
+  };
+  return { db, as, redeem, create, plan, daysLeft, pay };
 }
 
-test("a code opens Lifetime until the seats run out", async () => {
-  const { redeem, create, plan, db } = await database();
+test("a code opens Pro for a year until the seats run out", async () => {
+  const { redeem, create, plan, daysLeft, db } = await database();
   const code = await create("ABC Classes", 2);
   assert.match(code, /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{2}$/);
-  assert.deepEqual(await redeem(1, code), { ok: true, name: "ABC Classes" });
-  assert.deepEqual(await plan(1), { plan: "lifetime", licence: "ABC Classes" });
+  const first = await redeem(1, code);
+  assert.equal(first.ok, true);
+  assert.equal(first.name, "ABC Classes");
+  assert.ok([365, 366].includes(await daysLeft(1)));
+  assert.deepEqual(await plan(1), { plan: "pro", licence: "ABC Classes" });
   assert.equal((await redeem(1, code)).ok, true, "redeeming twice is harmless");
+  assert.ok((await daysLeft(1)) <= 366, "and adds no time");
   assert.equal((await redeem(2, ` ${code.toLowerCase().replaceAll("-", " ")} `)).ok, true, "typed loosely");
   assert.deepEqual(await redeem(3, code), { ok: false, reason: "full" });
   assert.equal((await plan(3)).plan, "free");
@@ -66,28 +84,58 @@ test("unknown, expired and closed codes are refused", async () => {
   assert.deepEqual(await redeem(1, code), { ok: false, reason: "closed" });
 });
 
-test("revoking takes access back, except from students who paid", async () => {
-  const { redeem, create, plan, db } = await database();
+test("revoking takes back only the time the code gave", async () => {
+  const { redeem, create, plan, daysLeft, pay, db } = await database();
   const code = await create("ABC", 5);
   await redeem(1, code);
   await redeem(2, code);
-  await db.query(
-    "insert into payments (user_id, order_id, amount, status) values ($1, 'o1', 50000, 'paid')",
-    [uid(2)],
-  );
-  await db.query("select revoke_licence($1)", [code]);
+  await pay(2, "o1");
+  assert.ok((await daysLeft(2)) >= 730);
+  assert.equal((await db.query("select revoke_licence($1) n", [code])).rows[0].n, 2);
   assert.deepEqual(await plan(1), { plan: "free", licence: "" });
-  assert.deepEqual(await plan(2), { plan: "lifetime", licence: "" });
+  assert.deepEqual(await plan(2), { plan: "pro", licence: "" });
+  assert.ok([365, 366].includes(await daysLeft(2)));
 });
 
-test("a student who already paid does not use a seat", async () => {
+test("a payment counts once, renewal keeps the days left, and a refund takes the year back", async () => {
+  const { db, plan, daysLeft, pay } = await database();
+  await pay(1, "o1");
+  await db.query("select record_payment('o1', 'pay_o1')");
+  assert.ok([365, 366].includes(await daysLeft(1)));
+  await db.query("update profiles set plan_until = now() + interval '10 days' where id = $1", [uid(1)]);
+  await pay(1, "o2");
+  assert.ok([375, 376].includes(await daysLeft(1)));
+  await db.query("select refund_payment('o2')");
+  assert.equal(await daysLeft(1), 10);
+  await db.query("select record_payment('o2', 'pay_o2')");
+  assert.equal(await daysLeft(1), 10, "a refunded order cannot be used again");
+  await assert.rejects(db.query("select refund_payment('o2')"), /no paid order/);
+
+  await pay(2, "o3");
+  await db.query("select refund_payment('o3')");
+  assert.equal((await plan(2)).plan, "free");
+});
+
+test("after the year a student needs a new code, and the old seat stays used", async () => {
+  const { redeem, create, daysLeft, db } = await database();
+  const old = await create("ABC", 1);
+  await redeem(1, old);
+  await db.query("update profiles set plan_until = now() - interval '1 day' where id = $1", [uid(1)]);
+  assert.deepEqual(await redeem(1, old), { ok: false, reason: "used" });
+  assert.equal((await redeem(1, await create("ABC", 1))).ok, true);
+  assert.ok([365, 366].includes(await daysLeft(1)), "the new year starts today");
+  assert.deepEqual(await redeem(2, old), { ok: false, reason: "full" });
+});
+
+test("the review account never ends and does not use a seat", async () => {
   const { redeem, create, db } = await database();
-  await db.query("update profiles set plan = 'lifetime' where id = $1", [uid(1)]);
+  await db.query("update profiles set plan = 'pro' where id = $1", [uid(1)]);
   assert.equal((await redeem(1, await create("ABC", 1))).ok, true);
   assert.equal(Number((await db.query("select used from licence_usage()")).rows[0].used), 0);
+  assert.equal((await db.query("select plan_until u from profiles where id = $1", [uid(1)])).rows[0].u, null);
 });
 
-test("students cannot read codes, make codes or give themselves Lifetime", async () => {
+test("students cannot read codes, make codes or give themselves Pro", async () => {
   const { as, create } = await database();
   await create("ABC", 1);
   const denied = /permission denied/;
@@ -96,8 +144,13 @@ test("students cannot read codes, make codes or give themselves Lifetime", async
   await assert.rejects(as(1, "select create_licence('Me', 9)"), denied);
   await assert.rejects(as(1, "select * from licence_usage()"), denied);
   await assert.rejects(as(1, "select revoke_licence('X')"), denied);
-  await assert.rejects(as(1, "update profiles set plan = 'lifetime'"), denied);
+  await assert.rejects(as(1, "update profiles set plan = 'pro'"), denied);
   await assert.rejects(as(1, "update profiles set licence = 'x'"), denied);
+  await assert.rejects(as(1, "update profiles set plan_until = now()"), denied);
+  await assert.rejects(as(1, "select record_payment('o', 'p')"), denied);
+  await assert.rejects(as(1, "select refund_payment('o')"), denied);
+  await assert.rejects(as(1, "select * from add_year(auth.uid(), '')"), denied);
+  await assert.rejects(as(1, "select take_back(auth.uid(), now(), now())"), denied);
   await assert.rejects(as(null, "select redeem_code('X')"), /sign in first/);
 });
 

@@ -1,12 +1,14 @@
-/* Institute codes: one code opens Lifetime for a fixed number of students (supabase: redeem_code).
+/* Institute codes: one code opens Pro for a year, for a fixed number of students (supabase: redeem_code).
    Web only. The app stores do not allow codes that unlock content inside an app. */
-import { saveNow, state } from "./state.js";
+import { startPro } from "./plan.js";
+import { saveNow } from "./state.js";
 import { client, pull } from "./sync.js";
 
 const JOIN_KEY = "sharp-join";
 const MESSAGES = {
   unknown: "That code does not exist. Check it with your institute.",
   closed: "This code is no longer active. Ask your institute for a new one.",
+  used: "You have used this code, and its year has ended. Ask your institute for a new one.",
   full: "Every seat on this code is taken. Ask your institute for more seats.",
 };
 
@@ -26,8 +28,7 @@ export async function redeemCode(code) {
   if (!result || !result.ok) {
     return { error: MESSAGES[result && result.reason] || MESSAGES.unknown };
   }
-  state.profile.plan = "lifetime";
-  state.profile.licence = result.name;
+  startPro(result.until, result.name);
   saveNow();
   pull();
   return { name: result.name };

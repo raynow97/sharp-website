@@ -1,6 +1,7 @@
 import { stats } from "../activity.js";
 import { ONLINE } from "../config.js";
 import { icon } from "../icons.js";
+import { planNow } from "../plan.js";
 import { save, state } from "../state.js";
 import { queueSync } from "../sync.js";
 import { initial, shell, toast, view } from "../ui.js";
@@ -18,7 +19,7 @@ export function profileView() {
         <span class="avatar avatar--lg">${esc(initial())}</span>
         <div class="stack-4">
           <h1 class="title--lg">${esc(state.profile.name || "Your name")}</h1>
-          ${state.profile.plan === "lifetime" ? html`<span class="tag tag--plan">Lifetime</span>` : ""}
+          ${planNow().pro ? html`<span class="tag tag--plan">Pro</span>` : ""}
           <span class="label">${esc(state.profile.email || (ONLINE ? "" : "On this device"))}</span>
         </div>
       </div>

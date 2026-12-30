@@ -37,7 +37,7 @@ test("the free library opens Physics 11 and sends other books to the app", async
   );
   await page.click("#bLib");
   await page.click(".chip[data-c='12']");
-  assert.match(await page.locator(".ch").first().textContent(), /Lifetime/);
+  assert.match(await page.locator(".ch").first().textContent(), /Pro/);
   await page.locator(".ch").first().click();
   await page.waitForURL(/\/app\//);
   await page.waitForSelector("#em");

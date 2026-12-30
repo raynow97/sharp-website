@@ -162,6 +162,7 @@ export async function pull() {
 function mergeProfile(p) {
   state.profile.plan = p.plan || "free";
   state.profile.paid_at = p.paid_at || null;
+  state.profile.plan_until = p.plan_until || null;
   state.profile.licence = p.licence || "";
   if (state.dirty.prof) {
     return;

@@ -1,4 +1,5 @@
 import { FREE, LIBRARY_URL, ONLINE } from "./config.js";
+import { planNow } from "./plan.js";
 import { state } from "./state.js";
 import { uploadChapter, uploadParts } from "./uploads.js";
 import { getJson, okId } from "./util.js";
@@ -87,7 +88,7 @@ export function minsLeft(b) {
   }
   return Math.max(0, Math.round((w * 1.25) / state.settings.wpm));
 }
-export const isPaid = () => !ONLINE || state.profile.plan === "lifetime";
+export const isPaid = () => !ONLINE || planNow().pro;
 export function canOpen(b) {
   if (isPaid()) {
     return true;
