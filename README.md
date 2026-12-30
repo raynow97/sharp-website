@@ -15,6 +15,7 @@ The site is static. There is no build step: the browser loads the files in this 
 | `shared/` | Code that the homepage and the app both use: word timing, PDF and EPUB reading |
 | `library/` | The chapter notes (JSON) and their index |
 | `supabase/` | Database schema, migrations and server functions |
+| `api/`, `vercel.json` | A small read a few times a day that keeps the free Supabase project awake |
 | `mobile/` | The iPhone and Android wrapper (Capacitor) |
 | `vendor/` | Copies of Supabase and pdf.js, so the site does not depend on a CDN |
 | `sw.js` | Offline reading |

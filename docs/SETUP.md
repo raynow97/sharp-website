@@ -12,7 +12,7 @@ The app is at `/app/`. If `app/config.js` has no Supabase URL, the app runs in l
 6. Set up custom SMTP (**Authentication > Emails > SMTP**). The built-in mailer sends only a few emails an hour. Brevo's free plan sends 300 a day.
 7. Copy the project URL and the anon (public) key into `app/config.js`.
 
-Note: a free project pauses after 7 days with no use. Open the dashboard to restore it.
+Note: a free project pauses after 7 days with little use. `api/keepalive.mjs` reads the database four times a day to prevent this (schedule in `vercel.json`). Only a paid Supabase plan guarantees no pause. To restore a paused project, open the dashboard.
 
 ## 2. Server functions
 
