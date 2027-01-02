@@ -60,7 +60,7 @@ Sharp writes its own notes. It is not connected with NCERT, NTA, or any exam bod
 - Promotional text (170 max): `Read a chapter one word at a time, then test yourself with flashcards made from it.`
 - Copyright: `2026 Final Leap`
 - Screenshots: `ios-1` to `ios-6` in the large iPhone slot (6.9"), `ios-medium-1` to `ios-medium-6` in the medium slot (6.3"), `ipad-1` to `ipad-6` in the 13" slot
-- Age rating: answer Infrequent for "Alcohol, tobacco, or drug use or references" and "Medical or treatment information", because the Biology notes cover both. Answer No or None to all other questions. The app has no web browser, chat or ads.
+- Age rating (saved 2 January 2027, result 13+): answer Infrequent for "Alcohol, tobacco, or drug use or references", "Medical or treatment information" and "Mature or suggestive themes", because the Biology notes cover drugs, disease and reproductive health. Answer No or None to all other questions. The app has no web browser, chat or ads.
 - Content rights: Yes, with the rights. Further reading comes from OpenStax (CC BY 4.0).
 - Encryption: already answered in the app (standard HTTPS only)
 - Sign-in required: Yes. Give the review login.
