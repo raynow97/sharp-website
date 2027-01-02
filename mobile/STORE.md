@@ -85,7 +85,8 @@ Collected, linked to the user, used for app functionality only, never for tracki
 - App icon: `google-icon.png`. Feature graphic: `google-banner.png`. Phone screenshots: `android-1` to `android-6`. Tablet screenshots (7-inch and 10-inch): `tablet-1` to `tablet-6`. Google refuses an image that is more than twice as long as it is wide.
 - App access: "All or some functionality is restricted". Give the review login and the first paragraph of the review notes.
 - Ads: No
-- Content rating: category "Reference, News or Educational". Answer No to every question, except references to drugs, alcohol or tobacco (Biology syllabus).
+- Content rating (saved 2 January 2027, result 3+ in India, PEGI 3, ESRB Everyone 10+): type "All Other App Types". Answer Yes to: rated content in the app package; sexuality (only "References to sexual activity without descriptive detail", because Biology Class 12 covers reproductive health); controlled substances (illegal drugs, medical drugs, alcohol and tobacco: "Reference" only, "Rarely"); online content (OpenStax further reading); educational product. Answer No to all other questions.
+- Store listing step 2 asks for an AI asset declaration. Ray makes that declaration.
 - Target age: 13 to 15, 16 to 17, 18 and over. Do not tick under 13: that brings in the Families rules.
 - News app, health app, financial features, government app: No
 
