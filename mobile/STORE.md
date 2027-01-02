@@ -9,9 +9,9 @@ Copy each block as it is. The images are in the project's `sharp-store` folder. 
    - **Apple, opening a web purchase in the app:** 3.1.3(b) allows it only if the app also sells it with in-app purchase. The other way is 3.1.3(a), a "reader" app: books as the primary function and no in-app purchase. With Apple's External Link Account Entitlement, a reader app may show one plain link, "Go to getsharpapp.com to create or manage your account", with no price. Apple decides if Sharp qualifies. Get that answer before Pro goes on sale to single users. A yearly plan fits: 3.1.3(a) covers "previously purchased content or content subscriptions".
    - **Google:** the app may say "Go to getsharpapp.com to upgrade" as plain text, with no link. The Android app shows this when `RAZORPAY_KEY_ID` is set at build time.
    - Students with an institute code fall under 3.1.3(c), which needs a sale from us to the institute. If an institute sells seats on to students, Apple can call that a consumer sale. Reader status covers this too.
-2. **Google closed test.** If the Play account is a personal account made after 13 November 2023, Google needs 12 testers for 14 days in a row before you can publish. An organisation account does not need this.
-3. **Review login.** In Supabase, open Authentication > Users > Add user. Use `review@getsharpapp.com`, choose a password and turn on Auto Confirm. Then run this in the SQL editor: `update profiles set plan = 'pro', plan_until = null where id = (select id from auth.users where email = 'review@getsharpapp.com');`
-4. **Keep the database awake.** A free Supabase project sleeps after 7 days with no use. If it sleeps during review, sign-in fails and the app is rejected.
+2. **Google closed test.** If the Play account is a personal account made after 13 November 2023, Google needs 12 testers for 14 days in a row before you can publish. An organisation account does not need this. Sharp goes in Ray's organisation account (2027-01-02).
+3. **Review login.** The account `review@getsharpapp.com` exists in production: Pro, no end date, signs in with a password. Ray has the password. This file is public, so never write the password here.
+4. **Keep the database awake.** A free Supabase project sleeps after 7 days with no use. If it sleeps during review, sign-in fails and the app is rejected. `api/keepalive.mjs` runs four times a day to prevent this.
 
 ## Text for both stores
 
@@ -59,7 +59,7 @@ Sharp writes its own notes. It is not connected with NCERT, NTA, or any exam bod
 - Keywords (100 max): `jee,neet,revision,flashcards,notes,physics,chemistry,biology,maths,class 11,class 12,rsvp,study,pdf`
 - Promotional text (170 max): `Read a chapter one word at a time, then test yourself with flashcards made from it.`
 - Copyright: `2026 Final Leap`
-- Screenshots: `ios-1` to `ios-7` in the 6.9" slot, `ipad-1` to `ipad-7` in the 13" slot
+- Screenshots: `ios-1` to `ios-6` in the 6.9" slot, `ipad-1` to `ipad-6` in the 13" slot
 - Age rating: answer No or None to every question. The app has no web browser, chat or ads.
 - Encryption: already answered in the app (standard HTTPS only)
 - Sign-in required: Yes. Give the review login.
@@ -81,7 +81,7 @@ Collected, linked to the user, used for app functionality only, never for tracki
 ## Google Play only
 
 - Short description (80 max): `Read your exam notes one word at a time. Flashcards, streaks and your own PDFs.`
-- App icon: `google-icon.png`. Feature graphic: `google-banner.png`. Phone screenshots: `android-1` to `android-7`.
+- App icon: `google-icon.png`. Feature graphic: `google-banner.png`. Phone screenshots: `android-1` to `android-6`. Tablet screenshots (7-inch and 10-inch): `tablet-1` to `tablet-6`. Google refuses an image that is more than twice as long as it is wide.
 - App access: "All or some functionality is restricted". Give the review login and the first paragraph of the review notes.
 - Ads: No
 - Content rating: category "Reference, News or Educational". Answer No to every question.
