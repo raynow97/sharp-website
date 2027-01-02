@@ -59,7 +59,7 @@ Sharp writes its own notes. It is not connected with NCERT, NTA, or any exam bod
 - Keywords (100 max): `jee,neet,revision,flashcards,notes,physics,chemistry,biology,maths,class 11,class 12,rsvp,study,pdf`
 - Promotional text (170 max): `Read a chapter one word at a time, then test yourself with flashcards made from it.`
 - Copyright: `2026 Final Leap`
-- Screenshots: `ios-1` to `ios-6` in the 6.9" slot, `ipad-1` to `ipad-6` in the 13" slot
+- Screenshots: `ios-1` to `ios-6` in the large iPhone slot (6.9"), `ios-medium-1` to `ios-medium-6` in the medium slot (6.3"), `ipad-1` to `ipad-6` in the 13" slot
 - Age rating: answer No or None to every question. The app has no web browser, chat or ads.
 - Encryption: already answered in the app (standard HTTPS only)
 - Sign-in required: Yes. Give the review login.
